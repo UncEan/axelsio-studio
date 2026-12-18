@@ -200,15 +200,15 @@
         "Application studies: tender cover, swing tags, woven label, carton marking, staff ID, uniform patch, lanyard, digital"
       ],
       "cover": {
-        "key": "ancora-prima/cover",
-        "caption": "Company profile, cover",
-        "alt": "Ancora Prima company profile cover: orange to black gradient with the headline “Equipment, Apparel & Specialised Supplies for Professionals”"
+        "key": "ancora-prima/identity-cover",
+        "caption": "Mini brand guideline, cover",
+        "alt": "Guideline cover: orange AP mark on black beside the line “The P was always inside the A.”"
       },
       "gallery": [
         {
-          "key": "ancora-prima/identity-cover",
-          "caption": "Mini brand guideline, cover",
-          "alt": "Guideline cover: orange AP mark on black beside the line “The P was always inside the A.”"
+          "key": "ancora-prima/cover",
+          "caption": "Company profile, cover",
+          "alt": "Ancora Prima company profile cover: orange to black gradient with the headline “Equipment, Apparel & Specialised Supplies for Professionals”"
         },
         {
           "key": "ancora-prima/logo-system",
@@ -373,9 +373,6 @@
           "text": "Four configurations cover every surface, from a tender cover to a uniform patch. Black and white carry the system; orange is used once per surface. Orbitron is the only brand typeface, with IBM Plex for running text.",
           "rows": [
             [
-              "ancora-prima/identity-cover"
-            ],
-            [
               "ancora-prima/logo-system",
               "ancora-prima/palette"
             ],
@@ -408,6 +405,9 @@
           "images": [],
           "text": "A 31-page profile organised by customer: armed forces, police, workwear, tactical, medical and more. Section headers, specification tables and product grids follow one layout, so new product pages can be added without a redesign.",
           "rows": [
+            [
+              "ancora-prima/cover"
+            ],
             [
               "ancora-prima/profile-spread-a"
             ],

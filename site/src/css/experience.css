@@ -237,16 +237,13 @@ a.wall__link:hover img { transform: scale(1.03); }
 }
 .card:hover { border-color: var(--ax-color-border-strong); }
 .card__media { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; }
-/* The artwork is shown whole (contain), inset on its plate; never stretched or cropped */
-.card__media img { position: absolute; inset: var(--ax-space-6); width: calc(100% - 2 * var(--ax-space-6)); height: calc(100% - 2 * var(--ax-space-6)); object-fit: contain; transition: transform var(--ax-duration-slow) var(--ax-ease-snap); }
+/* The cover fills its frame edge to edge (cover, never stretched); portrait covers keep their top, where the title sits */
+.card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform var(--ax-duration-slow) var(--ax-ease-snap); }
+.card--portrait .card__media img { object-position: center top; }
 /* Mobile: the plate takes the artwork's own shape, so a cover or an ad fills the card instead of shrinking into a square */
 @media (max-width: 599px) {
   .card--portrait .card__media { aspect-ratio: 4 / 5; }
   .card--landscape .card__media { aspect-ratio: 16 / 10; }
-  .card__media img { inset: var(--ax-space-4); width: calc(100% - 2 * var(--ax-space-4)); height: calc(100% - 2 * var(--ax-space-4)); }
-}
-@media (min-width: 600px) and (max-width: 1023px) {
-  .card__media img { inset: var(--ax-space-5); width: calc(100% - 2 * var(--ax-space-5)); height: calc(100% - 2 * var(--ax-space-5)); }
 }
 .card:hover .card__media img { transform: scale(1.04); }
 .card__foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ax-space-3); padding: var(--ax-space-3) var(--ax-space-4); border-top: var(--ax-border-width-1) solid var(--ax-color-border-default); }
@@ -489,7 +486,8 @@ body:has(main > :last-child[data-theme="dark"]) .footer-panel { border: var(--ax
 
 .work-row { display: grid; gap: var(--ax-space-5); padding-top: var(--ax-space-6); border-top: var(--ax-border-width-1) solid var(--ax-color-border-strong); }
 .work-row__media { display: block; aspect-ratio: 16 / 10; background: var(--ax-color-background-secondary); border: var(--ax-border-width-1) solid var(--ax-color-border-default); overflow: hidden; }
-.work-row__media img { width: 100%; height: 100%; object-fit: contain; padding: var(--ax-space-5); transition: transform var(--ax-duration-slow) var(--ax-ease-snap); }
+.work-row__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform var(--ax-duration-slow) var(--ax-ease-snap); }
+.work-row__media.card--portrait img { object-position: center top; }
 .work-row__media:hover img { transform: scale(1.02); }
 .work-row__meta { color: var(--ax-color-text-secondary); }
 .work-row__name { margin-top: var(--ax-space-2); font-size: var(--ax-font-size-h2); font-weight: var(--ax-font-weight-black); line-height: 1.05; letter-spacing: var(--ax-font-track-h2); }
