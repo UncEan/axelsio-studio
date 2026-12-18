@@ -22,7 +22,10 @@ GitHub runs `python build.py`, then publishes `site/dist/`. Nothing in `dist/` i
   images, canonical URLs, the sitemap and the 404 page all work under `https://<user>.github.io/<repo>/`.
 - Locally both are empty, so `python3 build.py --serve` still serves from the root.
 - To test a sub-folder build locally: `SITE_URL=https://example.github.io/repo BASE_PATH=/repo python3 build.py`.
-- Custom domain later: add it under Settings → Pages; the workflow picks up the new address on the next push.
+- Live at **https://axelsiostudio.my** (custom domain set under Settings → Pages, HTTPS enforced).
+  `www.axelsiostudio.my` and the old `uncean.github.io/axelsio-studio/` address redirect there.
+- DNS (Namecheap → Advanced DNS): four A records on `@` (185.199.108–111.153), four AAAA records on `@`
+  (2606:50c0:8000–8003::153) and `www` CNAME → `uncean.github.io.`. Don't remove them, or the site goes offline.
 
 ### Updating the site
 1. Edit content in `site/content/*.json` (or ask Claude to), then check it with `python3 build.py --serve`.
