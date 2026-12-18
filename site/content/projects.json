@@ -171,121 +171,300 @@
       "slug": "ancora-prima",
       "number": "02",
       "title": "Ancora Prima",
-      "headline": "A company profile that proves four decades of capacity, plus a mini brand guideline.",
-      "client": "Ancora Prima",
-      "industry": "Uniform & equipment manufacturing, Johor Bahru",
-      "type": "Company profile · Brand guideline",
+      "headline": "One idea found in its own name, the P inside the A, built into a logo system, a brand guideline, a 31-page company profile and everyday stationery.",
+      "client": "Ancora Prima Sdn Bhd",
+      "industry": "Uniform & equipment manufacturing · Kuala Lumpur (HQ) and Merlimau, Melaka",
+      "type": "Brand identity · Company profile · Brand guidelines",
       "tags": [
         "print-documents",
         "brand-identity",
         "brand-guidelines"
       ],
-      "year": "",
+      "year": "2026",
       "needed": [
-        "Ancora Prima has made uniforms and equipment in Johor Bahru since 1984, supplying defence, police and industry.",
-        "Procurement officers compare suppliers line by line. Four decades of capacity, but no document that proved it."
+        "Ancora Prima supplies uniforms, protective gear and institutional equipment to the armed forces, police, government agencies and industry. We rebuilt its identity around one idea found in its own name: in the brand typeface, the P fits inside the A. From that mark we built a logo system, a mini brand guideline, a 31-page company profile and the stationery the team uses every day.",
+        "Founded in 2017 and registered with the Ministry of Finance as a government supplier, Ancora Prima sells largely through procurement and tenders. Its previous AP monogram had no master artwork or rules, so it looked different on every document, uniform and product it appeared on.",
+        "The brand had to look credible to procurement panels without borrowing the look of a defence contractor. It needed a mark that survives embroidery at 15 mm, prints in one colour on a carton and still reads as a company, not a badge. And it had to be simple enough for an in-house team to apply without a designer in the room."
       ],
       "did": [
-        "Split the profile into numbered sections, so buyers find what they need fast.",
-        "Used spec tables and hard-cropped photos to show each product family clearly.",
-        "Set capacity as headlines, not footnotes.",
-        "Built the mark from the A: one leg is cut to reveal the P.",
-        "Kept orange for one element only, in a 60/30/10 colour balance."
+        "Drew the mark from the letterforms: in Orbitron the P sits inside the A, and one cut in the A's right leg reveals it.",
+        "Made the container an enlarged A, with every dimension taken from one unit: the stroke of the A.",
+        "Kept the palette to black, white and three greys, with orange used once per surface.",
+        "Carried the container, the cut and a tone-on-tone pattern through the profile, stationery and applications."
       ],
       "delivered": [
-        "Company profile, 18 pages",
-        "7 product families",
-        "Mini brand guideline, 7 pages"
+        "Contained AP mark and four logo configurations (primary, mark, wordmark, stacked)",
+        "Mini brand guideline, 7 pages",
+        "Company profile, 31 pages",
+        "Business cards, letterhead and presentation folder",
+        "Application studies: tender cover, swing tags, woven label, carton marking, staff ID, uniform patch, lanyard, digital"
       ],
       "cover": {
         "key": "ancora-prima/cover",
-        "alt": "Ancora Prima company profile cover in black and orange: Garment systems for professionals."
+        "caption": "Company profile, cover",
+        "alt": "Ancora Prima company profile cover: orange to black gradient with the headline “Equipment, Apparel & Specialised Supplies for Professionals”"
       },
       "gallery": [
         {
+          "key": "ancora-prima/identity-cover",
+          "caption": "Mini brand guideline, cover",
+          "alt": "Guideline cover: orange AP mark on black beside the line “The P was always inside the A.”"
+        },
+        {
+          "key": "ancora-prima/logo-system",
+          "caption": "Four configurations, one mark",
+          "alt": "Primary logo, AP mark, wordmark and stacked logo shown in a four-panel grid"
+        },
+        {
+          "key": "ancora-prima/palette",
+          "caption": "Palette and 60/30/10 balance",
+          "alt": "Six-colour palette with brand orange, black, white and three greys, plus the expressive gradient"
+        },
+        {
+          "key": "ancora-prima/identity-materials",
+          "caption": "The mark across materials",
+          "alt": "Flat layout of a tender cover, staff ID, swing tags, business card back and woven label on dark grey"
+        },
+        {
+          "key": "ancora-prima/stationery-set",
+          "caption": "Stationery set",
+          "alt": "Presentation folder front and back, A4 letterhead and business cards laid out from above"
+        },
+        {
+          "key": "ancora-prima/business-cards",
+          "caption": "Business cards",
+          "alt": "Stack of white business cards with the black logo, and a black card back with the orange mark"
+        },
+        {
+          "key": "ancora-prima/letterhead",
+          "caption": "Letterhead",
+          "alt": "Two A4 letterheads with a white business card front and a black card back"
+        },
+        {
+          "key": "ancora-prima/folder",
+          "caption": "Presentation folder",
+          "alt": "Black presentation folder, front and back, with a letterhead insert and a business card"
+        },
+        {
+          "key": "ancora-prima/profile-spread-a",
+          "caption": "Profile, introduction and expertise",
+          "alt": "Flat company profile showing the introduction and the expertise grid"
+        },
+        {
           "key": "ancora-prima/workwear",
-          "alt": "Section divider with a photo of a worker in high-visibility workwear.",
-          "caption": "Workwear & safety gear"
+          "caption": "Workwear & safety gear",
+          "alt": "Profile page for workwear and safety gear with product photos and a specification table"
         },
         {
           "key": "ancora-prima/expertise",
-          "alt": "Spread showing product families with photos and short descriptions.",
-          "caption": "Our expertise"
+          "caption": "Our expertise",
+          "alt": "Profile page listing product categories in a photo grid"
+        },
+        {
+          "key": "ancora-prima/spec-table",
+          "caption": "Specification table",
+          "alt": "Camouflage comparison table for the three armed services"
+        },
+        {
+          "key": "ancora-prima/profile-spread-c",
+          "caption": "Footwear and protective helmets",
+          "alt": "Flat profile spread with the military and tactical footwear catalogue and the protective helmets page"
         },
         {
           "key": "ancora-prima/tactical",
-          "alt": "Tactical gear page with hard-cropped photos of equipment.",
-          "caption": "Tactical gear"
+          "caption": "Tactical gear & equipment",
+          "alt": "Dark profile page for tactical gear with product photography"
+        },
+        {
+          "key": "ancora-prima/military",
+          "caption": "Military uniform",
+          "alt": "Profile page 06 on military uniforms, with a specification list and camouflage uniform photography"
+        },
+        {
+          "key": "ancora-prima/profile-spread-b",
+          "caption": "Lubricants and printing",
+          "alt": "Flat profile spread with the dark lubricants and maintenance page and the in-house printing page"
+        },
+        {
+          "key": "ancora-prima/profile-overview",
+          "caption": "Twelve of thirty-one pages",
+          "alt": "Grid of twelve company profile pages on black, from the cover to the back cover"
+        },
+        {
+          "key": "ancora-prima/tags-labels",
+          "caption": "Swing tags and woven label · study",
+          "alt": "Black and white swing tags, front and back, and a black woven label with the stacked logo"
+        },
+        {
+          "key": "ancora-prima/merch",
+          "caption": "Patch, staff ID and lanyard · study",
+          "alt": "Orange AP mark patch on black, a black staff ID card and a black lanyard with the wordmark"
+        },
+        {
+          "key": "ancora-prima/packaging",
+          "caption": "Carton marking · study",
+          "alt": "Flat carton face and end artwork printed in black, with a white carton label"
+        },
+        {
+          "key": "ancora-prima/digital",
+          "caption": "Digital · study",
+          "alt": "LinkedIn cover, app icon, social avatars, email signature and a social post template"
         }
       ],
       "compare": {
         "id": "brand-evolution",
-        "label": "Design exercise · Brand evolution",
-        "title": "From the old brand deck to a new mark",
-        "intro": "The earlier system used an AP monogram in red and black, with a diagonal band as a layout device. The review behind the new work found the monogram read as initials, not an idea, and that red and black is what most equipment suppliers already use.",
+        "label": "Brand evolution",
+        "title": "From the old monogram to the contained mark",
+        "intro": "The P was always inside the A. One cut reveals it; the container, drawn from the A itself, holds it.",
         "before": {
           "label": "Before",
-          "title": "Earlier brand reference deck",
+          "title": "The old mark",
           "images": [
             {
               "key": "ancora-prima/old-logo",
               "alt": "Earlier logo system page: the AP monogram with the Ancora Prima wordmark in black, in three lockups.",
-              "caption": "Earlier logo system"
+              "caption": "Previous monogram"
             },
             {
               "key": "ancora-prima/old-colour",
               "alt": "Earlier colour palette: paper, field grey, charcoal, two reds and ink black.",
-              "caption": "Earlier palette, red and black"
+              "caption": "Previous colour use"
             },
             {
               "key": "ancora-prima/old-in-use",
               "alt": "Earlier system in use: dark tactical gear cover and a red police uniform panel.",
-              "caption": "Earlier system in use"
+              "caption": "Previous mark in use"
             }
-          ]
+          ],
+          "text": "The previous monogram had no master artwork or usage rules, so its shape and colour changed from one application to the next."
         },
         "after": {
           "label": "After",
-          "title": "New brand construction",
+          "title": "The contained mark",
           "images": [
             {
               "key": "ancora-prima/mark",
               "alt": "Orange Ancora Prima mark on black: the P was always inside the A.",
-              "caption": "The P was always inside the A"
+              "caption": "The contained AP mark"
             },
             {
               "key": "ancora-prima/construction",
               "alt": "Guideline page showing the mark’s construction and clear space.",
-              "caption": "Construction & clear space"
+              "caption": "Construction and clear space"
             },
             {
               "key": "ancora-prima/colourways",
               "alt": "Guideline page with minimum sizes and colourways of the logo.",
-              "caption": "Minimum size & colourways"
+              "caption": "Minimum size and colourways"
             }
           ],
-          "text": "Built from the A: one leg is cut to reveal the P. Orange is kept for one element only, in a 60/30/10 balance."
+          "text": "Mark and container read as one symbol at any size."
         }
       },
       "sections": [
         {
-          "id": "profile",
-          "title": "Company profile",
-          "text": "An 18-page profile split into numbered sections, so procurement officers find what they need fast. Capacity is set as headlines, and spec tables with hard-cropped photos show each of the seven product families.",
-          "images": [
-            "ancora-prima/workwear",
-            "ancora-prima/expertise",
-            "ancora-prima/tactical"
-          ],
-          "feature": {
-            "key": "ancora-prima/spec-table",
-            "alt": "Military Uniform product range header with a seven-row specification table: construction, fabric types, blends, weight, treatment, coverage and production.",
-            "caption": "Military Uniform specification block, page 06. Each product family uses the same table"
-          }
-        },
-        {
           "id": "brand-evolution",
           "compare": true
+        },
+        {
+          "id": "identity",
+          "title": "Brand identity",
+          "images": [],
+          "text": "Four configurations cover every surface, from a tender cover to a uniform patch. Black and white carry the system; orange is used once per surface. Orbitron is the only brand typeface, with IBM Plex for running text.",
+          "rows": [
+            [
+              "ancora-prima/identity-cover"
+            ],
+            [
+              "ancora-prima/logo-system",
+              "ancora-prima/palette"
+            ],
+            [
+              "ancora-prima/identity-materials"
+            ]
+          ]
+        },
+        {
+          "id": "stationery",
+          "title": "Stationery",
+          "images": [],
+          "text": "Business cards, letterhead and a presentation folder share one grid and one rule set. Black stock carries the orange mark; white stock carries the black logo. Orange never sits on white.",
+          "rows": [
+            [
+              "ancora-prima/stationery-set"
+            ],
+            [
+              "ancora-prima/business-cards",
+              "ancora-prima/letterhead"
+            ],
+            [
+              "ancora-prima/folder"
+            ]
+          ]
+        },
+        {
+          "id": "profile",
+          "title": "Company profile",
+          "images": [],
+          "text": "A 31-page profile organised by customer: armed forces, police, workwear, tactical, medical and more. Section headers, specification tables and product grids follow one layout, so new product pages can be added without a redesign.",
+          "rows": [
+            [
+              "ancora-prima/profile-spread-a"
+            ],
+            [
+              "ancora-prima/workwear",
+              "ancora-prima/expertise"
+            ],
+            [
+              "ancora-prima/spec-table"
+            ],
+            [
+              "ancora-prima/profile-spread-c"
+            ],
+            [
+              "ancora-prima/tactical",
+              "ancora-prima/military"
+            ],
+            [
+              "ancora-prima/profile-spread-b"
+            ],
+            [
+              "ancora-prima/profile-overview"
+            ]
+          ]
+        },
+        {
+          "id": "applications",
+          "title": "Brand applications",
+          "images": [],
+          "text": "How the system extends to goods and packaging: swing tags and woven labels for garments, one-colour marking for cartons, a staff ID, a uniform patch, a lanyard and digital profiles. Each uses the configuration the guideline assigns to that space. These are studies drawn from the approved system for this case study.",
+          "rows": [
+            [
+              "ancora-prima/tags-labels",
+              "ancora-prima/merch"
+            ],
+            [
+              "ancora-prima/packaging"
+            ],
+            [
+              "ancora-prima/digital"
+            ]
+          ]
+        },
+        {
+          "id": "approach",
+          "title": "Approach",
+          "images": [],
+          "text": [
+            "We started with the letterforms. Drawn in Orbitron, the P sits almost exactly inside the A. One cut in the A's right leg reveals it. The container around the pair is an enlarged A, so the space between glyph and edge is the same everywhere. Every dimension comes from one unit: the stroke of the A.",
+            "The palette is black, white and three greys, with orange kept for one thing per surface: the mark, a key number or an action. The same three devices from the mark, the rounded container, the cut and a tone-on-tone pattern, carry through the profile, the stationery and the applications."
+          ]
+        },
+        {
+          "id": "outcome",
+          "title": "Outcome",
+          "images": [],
+          "text": "Ancora Prima now has one system for presenting its range, preparing tender documents and marking its goods. The company profile, letterhead, business cards and folder use the same master artwork, and the seven-page guideline tells the team which configuration to use where, how small it can go and what never to do."
         }
       ],
       "area": "print",

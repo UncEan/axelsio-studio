@@ -353,5 +353,85 @@
   "width": 1080,
   "height": 820,
   "small": true
+ },
+ "ancora-prima/identity-cover": {
+  "width": 1600,
+  "height": 1130,
+  "small": true
+ },
+ "ancora-prima/logo-system": {
+  "width": 1600,
+  "height": 1130,
+  "small": true
+ },
+ "ancora-prima/palette": {
+  "width": 1600,
+  "height": 1130,
+  "small": true
+ },
+ "ancora-prima/identity-materials": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/stationery-set": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/business-cards": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/letterhead": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/folder": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/profile-spread-a": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/profile-spread-c": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/profile-spread-b": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/profile-overview": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/tags-labels": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/merch": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/packaging": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/digital": {
+  "width": 1600,
+  "height": 900,
+  "small": true
  }
 }

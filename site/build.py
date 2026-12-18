@@ -874,7 +874,22 @@ def topic_section(sec: dict, num: str, refs: dict, no: str, start: int) -> tuple
     if sec.get("diagram"):
         lead += journey_diagram(sec["diagram"], f"{no}.{n:02d}"); n += 1
     body = gallery(figs, n, no) if figs else ""
+    n += len(figs)
+    # "rows": an explicit order, one key = a centred feature, two keys = a pair side by side.
+    for row in sec.get("rows", []):
+        if len(row) == 1:
+            body += feature_figure(refs[row[0]], f"{no}.{n:02d}"); n += 1
+        else:
+            cells = ""
+            for k in row:
+                cells += (f'<div class="d-col-6 t-col-4 m-col-4">'
+                          f'{shot(refs[k], f"{no}.{n:02d}", "(min-width: 600px) 50vw, 100vw")}</div>')
+                n += 1
+            body += f'<div class="grid gallery__row">{cells}</div>'
     gal = f'<div class="container topic__media">{lead}{body}</div>' if (lead or body) else ""
+    text = sec["text"] if isinstance(sec["text"], list) else [sec["text"]]
+    text_html = (f'<p class="topic__text">{e(text[0])}</p>' if len(text) == 1 else
+                 '<div class="topic__text topic__text--stack">' + "".join(f"<p>{e(t)}</p>" for t in text) + "</div>")
     html = f"""
   <section class="topic" id="{sec['id']}" aria-labelledby="{sec['id']}-title">
     <div class="container">
@@ -882,13 +897,13 @@ def topic_section(sec: dict, num: str, refs: dict, no: str, start: int) -> tuple
         <p class="label topic__num d-col-3 t-col-2">{num}</p>
         <div class="d-col-7 d-start-5 t-col-6">
           <h2 class="topic__title" id="{sec['id']}-title">{e(sec['title'])}</h2>
-          <p class="topic__text">{e(sec['text'])}</p>
+          {text_html}
         </div>
       </div>
     </div>
     {gal}
   </section>"""
-    return html, n + len(figs)
+    return html, n
 
 
 def feature_figure(ref: dict, no: str) -> str:
