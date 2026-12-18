@@ -1,0 +1,53 @@
+{
+  "$status": "Based on the studio's own services list in the Axelsio Socmed Posting artifact (brand identity, brand guidelines, company profiles and print, technical documents, product UI). 'Websites' comes from the website brief: confirm it, as no website project is in the portfolio yet.",
+  "items": [
+    {
+      "slug": "brand-identity",
+      "number": "01",
+      "title": "Brand identity",
+      "short": "Brand identity",
+      "problem": "Your business has grown, but your logo hasn’t.",
+      "summary": "A logo, colours and type that look like the business you are today, and work everywhere you need them.",
+      "intro": "From your logo to your signboard, we help make your brand look and feel right. We design the mark, then test it on the real things you use: uniforms, vans, packaging, stationery.",
+      "whatWeDo": ["Logo design", "Logo versions for different uses", "Colour and type", "Brand applications"],
+      "deliverables": ["Logo and logo system", "Colour palette and fonts", "Mock-ups on your real applications", "Master files in every format you need"],
+      "whenToEngage": ["You’re starting a new business or product.", "You’ve been around for years but never had a proper logo.", "Your current logo looks dated or doesn’t print well."]
+    },
+    {
+      "slug": "brand-guidelines",
+      "number": "02",
+      "title": "Brand guidelines",
+      "short": "Brand guidelines",
+      "problem": "Everyone uses your brand a little differently.",
+      "summary": "A clear rule book, so your team, printers and suppliers get your brand right without asking you every time.",
+      "intro": "Brand guidelines are simple rules for using your logo, colours, fonts and photos. We write them so anyone can follow them, even a small team with no designer.",
+      "whatWeDo": ["Logo rules and clear space", "Colour and type rules", "Tone of voice", "Photography and stationery"],
+      "deliverables": ["Brand guidelines book (PDF)", "Logo files in every colourway", "Stationery designs"],
+      "whenToEngage": ["Your logo looks different on every signboard, shirt and brochure.", "You work with many suppliers and printers.", "You’ve just refreshed your brand and want to keep it consistent."]
+    },
+    {
+      "slug": "print-documents",
+      "number": "03",
+      "title": "Company profiles & print",
+      "short": "Profiles & print",
+      "problem": "You need a company profile that wins the tender.",
+      "summary": "Company profiles, technical documents and marketing material that make your business easy to understand and easy to trust.",
+      "intro": "Buyers and procurement officers compare suppliers line by line. We organise what you do into clear sections, tables and photos, so your strengths are easy to find and hard to miss.",
+      "whatWeDo": ["Company profiles", "Technical and compliance documents", "Calendars, notebooks and bags", "Event booths"],
+      "deliverables": ["Print-ready company profile", "Technical booklet or spec document", "Marketing and event material"],
+      "whenToEngage": ["You’re bidding for tenders or big contracts.", "Your company profile is out of date.", "You need fresh marketing material every year."]
+    },
+    {
+      "slug": "digital",
+      "number": "04",
+      "title": "Websites & digital products",
+      "short": "Websites & digital",
+      "problem": "You have an idea for an app or a website.",
+      "summary": "Websites, app screens and digital ads that are clear, easy to use and look like your brand.",
+      "intro": "Have an idea for a new website or digital product? Let’s figure out how to make it happen. We map how people will use it, design every screen, and think about what happens when things go wrong.",
+      "whatWeDo": ["Website design", "App screens and user flows", "Digital ads and banners", "Concepts for new ideas"],
+      "deliverables": ["User flow", "Screen designs", "Clickable prototype", "Ad sets for app stores and social"],
+      "whenToEngage": ["You have an idea and want to see it before you build it.", "Your app works, but people find it confusing.", "You need ads that explain your product quickly."]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+ "ancora-prima/cover": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/workwear": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/expertise": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/tactical": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/mark": {
+  "width": 1600,
+  "height": 1130,
+  "small": true
+ },
+ "ancora-prima/construction": {
+  "width": 1600,
+  "height": 1130,
+  "small": true
+ },
+ "ancora-prima/colourways": {
+  "width": 1600,
+  "height": 1130,
+  "small": true
+ },
+ "ancora-prima/military": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "ancora-prima/overview": {
+  "width": 1570,
+  "height": 2222,
+  "small": true
+ },
+ "wira-sakti/cover": {
+  "width": 1600,
+  "height": 2265,
+  "small": true
+ },
+ "wira-sakti/mark": {
+  "width": 1600,
+  "height": 2265,
+  "small": true
+ },
+ "wira-sakti/logo-system": {
+  "width": 1600,
+  "height": 2265,
+  "small": true
+ },
+ "wira-sakti/colour-type": {
+  "width": 1600,
+  "height": 2265,
+  "small": true
+ },
+ "wira-sakti/in-the-field": {
+  "width": 1600,
+  "height": 2265,
+  "small": true
+ },
+ "wira-sakti/at-a-glance": {
+  "width": 1600,
+  "height": 2265,
+  "small": true
+ },
+ "wira-sakti/how-we-operate": {
+  "width": 1600,
+  "height": 2265,
+  "small": true
+ },
+ "wira-sakti/before": {
+  "width": 1570,
+  "height": 2221,
+  "small": true
+ },
+ "binaco/cover": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "binaco/voice": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "binaco/clear-space": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "binaco/colourways": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "binaco/colour": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "binaco/photography": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "renu-tenaga/cover": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "renu-tenaga/mark": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "renu-tenaga/colour": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "renu-tenaga/type": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "renu-tenaga/stationery": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "renu-tenaga/overview": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "celoreng-digital/cover": {
+  "width": 1570,
+  "height": 2221,
+  "small": true
+ },
+ "celoreng-digital/pattern": {
+  "width": 1570,
+  "height": 2221,
+  "small": true
+ },
+ "celoreng-digital/drawing": {
+  "width": 1570,
+  "height": 2221,
+  "small": true
+ },
+ "celoreng-digital/spec-table": {
+  "width": 1570,
+  "height": 2221,
+  "small": true
+ },
+ "celoreng-digital/requirements": {
+  "width": 1570,
+  "height": 2221,
+  "small": true
+ },
+ "sankyu-tech/booth": {
+  "width": 1600,
+  "height": 1200,
+  "small": true
+ },
+ "sankyu-tech/cover": {
+  "width": 1600,
+  "height": 1131,
+  "small": true
+ },
+ "sankyu-tech/calendar": {
+  "width": 1600,
+  "height": 1131,
+  "small": true
+ },
+ "sankyu-tech/notebook": {
+  "width": 1600,
+  "height": 1200,
+  "small": true
+ },
+ "sankyu-tech/bag": {
+  "width": 1600,
+  "height": 1200,
+  "small": true
+ },
+ "sankyu-tech/cover-2024": {
+  "width": 1600,
+  "height": 1131,
+  "small": true
+ },
+ "sankyu-tech/bag-2024": {
+  "width": 1600,
+  "height": 1131,
+  "small": true
+ },
+ "cinema-booking/screens": {
+  "width": 1600,
+  "height": 1000,
+  "small": true
+ },
+ "cinema-booking/seats": {
+  "width": 483,
+  "height": 974,
+  "small": false
+ },
+ "kleptocrap/screens": {
+  "width": 1600,
+  "height": 1000,
+  "small": true
+ },
+ "kleptocrap/result": {
+  "width": 1490,
+  "height": 992,
+  "small": true
+ },
+ "surau-ilham/cover": {
+  "width": 1600,
+  "height": 1000,
+  "small": true
+ },
+ "surau-ilham/reversed": {
+  "width": 1600,
+  "height": 1000,
+  "small": true
+ },
+ "surau-ilham/logo-pack": {
+  "width": 1600,
+  "height": 1000,
+  "small": true
+ },
+ "surau-ilham/pattern": {
+  "width": 1600,
+  "height": 1000,
+  "small": true
+ },
+ "surau-ilham/profile-icon": {
+  "width": 1600,
+  "height": 1600,
+  "small": true
+ },
+ "surau-ilham/primary": {
+  "width": 1600,
+  "height": 1000,
+  "small": true
+ },
+ "kleptocrap/red-ink-hero": {
+  "width": 1080,
+  "height": 1350,
+  "small": true
+ },
+ "kleptocrap/red-ink-hall": {
+  "width": 1080,
+  "height": 1350,
+  "small": true
+ },
+ "kleptocrap/red-ink-logo": {
+  "width": 1080,
+  "height": 1350,
+  "small": true
+ },
+ "kleptocrap/red-ink-system": {
+  "width": 1080,
+  "height": 1350,
+  "small": true
+ },
+ "kleptocrap/red-ink-idea": {
+  "width": 1080,
+  "height": 1350,
+  "small": true
+ },
+ "ancora-prima/old-cover": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/old-logo": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/old-colour": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "ancora-prima/old-in-use": {
+  "width": 1600,
+  "height": 900,
+  "small": true
+ },
+ "combover/storefront": {
+  "width": 1112,
+  "height": 1072,
+  "small": true
+ },
+ "combover/sign": {
+  "width": 632,
+  "height": 548,
+  "small": false
+ },
+ "combover/products": {
+  "width": 718,
+  "height": 548,
+  "small": false
+ },
+ "combover/card": {
+  "width": 832,
+  "height": 516,
+  "small": true
+ },
+ "combover/cape": {
+  "width": 588,
+  "height": 548,
+  "small": false
+ },
+ "combover/web": {
+  "width": 1112,
+  "height": 516,
+  "small": true
+ },
+ "combover/wordmark": {
+  "width": 877,
+  "height": 448,
+  "small": true
+ },
+ "combover/badge": {
+  "width": 591,
+  "height": 591,
+  "small": false
+ },
+ "wira-sakti/patch": {
+  "width": 1360,
+  "height": 1156,
+  "small": true
+ },
+ "ancora-prima/spec-table": {
+  "width": 1588,
+  "height": 878,
+  "small": true
+ },
+ "kleptocrap/red-ink-palette": {
+  "width": 1080,
+  "height": 820,
+  "small": true
+ }
+}

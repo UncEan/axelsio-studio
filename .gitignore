@@ -1,0 +1,15 @@
+# Build output (GitHub Actions rebuilds it on every push)
+site/dist/
+
+# Source material that stays on this computer, not in the public repo
+Ai File/
+Claude Design projects/
+*.pdf
+
+# Local tooling and OS files
+.claude/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*

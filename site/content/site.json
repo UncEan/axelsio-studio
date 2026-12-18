@@ -1,0 +1,59 @@
+{
+  "$todo": "Fields left empty are hidden on the site. Fill them with verified details only.",
+  "name": "Axelsio Studio",
+  "shortName": "Axelsio",
+  "legalName": "Axelsio Studio Sdn. Bhd.",
+  "registrationNo": "",
+  "url": "https://axelsio.studio",
+  "tagline": "Design, engineered.",
+  "promise": "Every decision has a reason you can read.",
+  "description": "Axelsio Studio is a design studio in Malaysia. We design brands, websites and digital products that help businesses move forward: logos, brand guidelines, company profiles, print and app screens.",
+  "footerBlurb": "A design studio in Malaysia. From your logo to your website, we help make your brand look and feel right.",
+  "location": "Malaysia",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "address": ""
+  },
+  "social": [],
+  "form": {
+    "endpoint": "",
+    "$help": "Set endpoint to a URL that accepts a JSON POST and returns 2xx on success (Formspree, Basin, Netlify Function, your own API). While empty, the form validates but tells the visitor nothing was sent."
+  },
+  "budgetOptions": [
+    "Not sure yet",
+    "Under RM 5K",
+    "RM 5K – 15K",
+    "RM 15K – 50K",
+    "Over RM 50K"
+  ],
+  "timelineOptions": [
+    "As soon as possible",
+    "In 1–3 months",
+    "In 3–6 months",
+    "No fixed date"
+  ],
+  "nav": [
+    {
+      "label": "Work",
+      "href": "/work/"
+    },
+    {
+      "label": "Services",
+      "href": "/services/"
+    },
+    {
+      "label": "About",
+      "href": "/studio/"
+    },
+    {
+      "label": "Insights",
+      "href": "/insights/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "$budgetNote": "Budget ranges are drafted, not supplied. Confirm or edit."
+}

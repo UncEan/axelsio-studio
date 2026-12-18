@@ -1,0 +1,1097 @@
+{
+  "$source": "Projects, facts and images come from the 'Axelsio Socmed Posting' artifact. Nothing here was invented: years and industries are shown only where the artifact states them. Concept projects are labelled as concepts.",
+  "items": [
+    {
+      "slug": "wira-sakti",
+      "number": "01",
+      "title": "Wira Sakti Enterprise",
+      "headline": "A new mark and a 33-page company profile for a uniform supplier serving Malaysia’s forces since 2006.",
+      "client": "Wira Sakti Enterprise",
+      "industry": "Uniforms & accessories",
+      "type": "Brand identity · Company profile",
+      "tags": [
+        "brand-identity",
+        "print-documents"
+      ],
+      "year": "2026",
+      "needed": [
+        "Twenty years in, Wira Sakti had the experience and the customers, but no mark to carry it.",
+        "Their old company profile didn’t show the business as it is today."
+      ],
+      "did": [
+        "Drew a new W on a grid, with a charcoal diamond at its centre.",
+        "Built a logo system in six versions, from a uniform patch to the side of a van.",
+        "Kept what already worked: the red, the uniforms as proof, and Bahasa Malaysia throughout.",
+        "Set a simple palette: Wira Red, Charcoal, Linen and White."
+      ],
+      "delivered": [
+        "New logo and logo system (6 versions)",
+        "Colour and type",
+        "Company Profile 2026, 33 pages",
+        "Patch, signage, van and packaging"
+      ],
+      "cover": {
+        "key": "wira-sakti/cover",
+        "alt": "Wira Sakti Company Profile 2026 cover: a red W over black-and-white photos of uniformed staff."
+      },
+      "gallery": [
+        {
+          "key": "wira-sakti/mark",
+          "alt": "Brand identity page showing the W mark constructed on a grid.",
+          "caption": "The W, drawn on a grid"
+        },
+        {
+          "key": "wira-sakti/logo-system",
+          "alt": "Logo system page with six versions of the Wira Sakti logo.",
+          "caption": "Logo system, six versions"
+        },
+        {
+          "key": "wira-sakti/in-the-field",
+          "alt": "The logo applied to a patch, signage, a van and packaging.",
+          "caption": "In the field"
+        },
+        {
+          "key": "wira-sakti/colour-type",
+          "alt": "Colour and type page: Wira Red, Charcoal, Linen and White.",
+          "caption": "Colour and type"
+        },
+        {
+          "key": "wira-sakti/at-a-glance",
+          "alt": "Profile page with key figures set large in white on red.",
+          "caption": "At a glance"
+        },
+        {
+          "key": "wira-sakti/how-we-operate",
+          "alt": "Profile page listing six numbered steps of how the company operates.",
+          "caption": "How we operate"
+        },
+        {
+          "key": "wira-sakti/before",
+          "alt": "The earlier Wira Sakti company profile cover, with a photo of the shopfront.",
+          "caption": "Before: the earlier profile"
+        }
+      ],
+      "related": {
+        "id": "celoreng-digital",
+        "label": "Related work · Uniform industry",
+        "title": "Celoreng Digital",
+        "summary": "A separate project in the same field: a 40-page compliance booklet for Army digital-camouflage fabric, laid out so auditors can find and check every point quickly.",
+        "note": "Shown here with Wira Sakti because both are uniform-industry work. It was a separate project.",
+        "points": [
+          "Used one label column and one folio system on every page.",
+          "Kept red for navigation only.",
+          "Laid out garment technical drawings, front and back, with numbered measurement points.",
+          "Documented the Kembaran A pattern in black, green, brown and beige."
+        ],
+        "delivered": [
+          "WBE compliance booklet, 40 pages"
+        ],
+        "images": [
+          {
+            "key": "celoreng-digital/cover",
+            "alt": "Celoreng Digital booklet cover in shades of red."
+          },
+          {
+            "key": "celoreng-digital/pattern",
+            "alt": "Page showing a swatch of the digital camouflage pattern.",
+            "caption": "Kembaran A pattern"
+          },
+          {
+            "key": "celoreng-digital/drawing",
+            "alt": "Technical drawing of a jacket, front and back, with numbered measurement points.",
+            "caption": "Garment drawing"
+          },
+          {
+            "key": "celoreng-digital/spec-table",
+            "alt": "Fabric specification table with one label column.",
+            "caption": "Spec table"
+          },
+          {
+            "key": "celoreng-digital/requirements",
+            "alt": "Requirements page of the schedule of compliance.",
+            "caption": "Requirements"
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "mark",
+          "title": "The mark",
+          "text": "A new W drawn on a grid, with a charcoal diamond at its centre.",
+          "images": [
+            "wira-sakti/mark"
+          ]
+        },
+        {
+          "id": "logo-system",
+          "title": "Logo system",
+          "text": "Six versions, so the mark works from a uniform patch to the side of a van.",
+          "images": [
+            "wira-sakti/logo-system"
+          ]
+        },
+        {
+          "id": "colour-type",
+          "title": "Colour and type",
+          "text": "A simple palette: Wira Red, Charcoal, Linen and White. The red was kept because it already worked.",
+          "images": [
+            "wira-sakti/colour-type"
+          ]
+        },
+        {
+          "id": "applications",
+          "title": "Applications",
+          "text": "The logo stitched on a uniform patch and name tape, then on signage, a van and packaging.",
+          "images": [
+            "wira-sakti/in-the-field"
+          ],
+          "feature": {
+            "key": "wira-sakti/patch",
+            "alt": "Two embroidered patches on olive ripstop: a square badge with the white W and its red centre diamond, and a name tape reading W Wira Sakti.",
+            "caption": "Embroidered badge and name tape, the photo used on the profile's In the Field page"
+          }
+        },
+        {
+          "id": "profile",
+          "title": "Company profile",
+          "text": "Company Profile 2026: 33 pages in Bahasa Malaysia, with the uniforms themselves as proof. The earlier profile is shown last for comparison.",
+          "images": [
+            "wira-sakti/at-a-glance",
+            "wira-sakti/how-we-operate",
+            "wira-sakti/before"
+          ]
+        }
+      ],
+      "area": "identity",
+      "also": [
+        "print"
+      ]
+    },
+    {
+      "slug": "ancora-prima",
+      "number": "02",
+      "title": "Ancora Prima",
+      "headline": "A company profile that proves four decades of capacity, plus a mini brand guideline.",
+      "client": "Ancora Prima",
+      "industry": "Uniform & equipment manufacturing, Johor Bahru",
+      "type": "Company profile · Brand guideline",
+      "tags": [
+        "print-documents",
+        "brand-identity",
+        "brand-guidelines"
+      ],
+      "year": "",
+      "needed": [
+        "Ancora Prima has made uniforms and equipment in Johor Bahru since 1984, supplying defence, police and industry.",
+        "Procurement officers compare suppliers line by line. Four decades of capacity, but no document that proved it."
+      ],
+      "did": [
+        "Split the profile into numbered sections, so buyers find what they need fast.",
+        "Used spec tables and hard-cropped photos to show each product family clearly.",
+        "Set capacity as headlines, not footnotes.",
+        "Built the mark from the A: one leg is cut to reveal the P.",
+        "Kept orange for one element only, in a 60/30/10 colour balance."
+      ],
+      "delivered": [
+        "Company profile, 18 pages",
+        "7 product families",
+        "Mini brand guideline, 7 pages"
+      ],
+      "cover": {
+        "key": "ancora-prima/cover",
+        "alt": "Ancora Prima company profile cover in black and orange: Garment systems for professionals."
+      },
+      "gallery": [
+        {
+          "key": "ancora-prima/workwear",
+          "alt": "Section divider with a photo of a worker in high-visibility workwear.",
+          "caption": "Workwear & safety gear"
+        },
+        {
+          "key": "ancora-prima/expertise",
+          "alt": "Spread showing product families with photos and short descriptions.",
+          "caption": "Our expertise"
+        },
+        {
+          "key": "ancora-prima/tactical",
+          "alt": "Tactical gear page with hard-cropped photos of equipment.",
+          "caption": "Tactical gear"
+        }
+      ],
+      "compare": {
+        "id": "brand-evolution",
+        "label": "Design exercise · Brand evolution",
+        "title": "From the old brand deck to a new mark",
+        "intro": "The earlier system used an AP monogram in red and black, with a diagonal band as a layout device. The review behind the new work found the monogram read as initials, not an idea, and that red and black is what most equipment suppliers already use.",
+        "before": {
+          "label": "Before",
+          "title": "Earlier brand reference deck",
+          "images": [
+            {
+              "key": "ancora-prima/old-logo",
+              "alt": "Earlier logo system page: the AP monogram with the Ancora Prima wordmark in black, in three lockups.",
+              "caption": "Earlier logo system"
+            },
+            {
+              "key": "ancora-prima/old-colour",
+              "alt": "Earlier colour palette: paper, field grey, charcoal, two reds and ink black.",
+              "caption": "Earlier palette, red and black"
+            },
+            {
+              "key": "ancora-prima/old-in-use",
+              "alt": "Earlier system in use: dark tactical gear cover and a red police uniform panel.",
+              "caption": "Earlier system in use"
+            }
+          ]
+        },
+        "after": {
+          "label": "After",
+          "title": "New brand construction",
+          "images": [
+            {
+              "key": "ancora-prima/mark",
+              "alt": "Orange Ancora Prima mark on black: the P was always inside the A.",
+              "caption": "The P was always inside the A"
+            },
+            {
+              "key": "ancora-prima/construction",
+              "alt": "Guideline page showing the mark’s construction and clear space.",
+              "caption": "Construction & clear space"
+            },
+            {
+              "key": "ancora-prima/colourways",
+              "alt": "Guideline page with minimum sizes and colourways of the logo.",
+              "caption": "Minimum size & colourways"
+            }
+          ],
+          "text": "Built from the A: one leg is cut to reveal the P. Orange is kept for one element only, in a 60/30/10 balance."
+        }
+      },
+      "sections": [
+        {
+          "id": "profile",
+          "title": "Company profile",
+          "text": "An 18-page profile split into numbered sections, so procurement officers find what they need fast. Capacity is set as headlines, and spec tables with hard-cropped photos show each of the seven product families.",
+          "images": [
+            "ancora-prima/workwear",
+            "ancora-prima/expertise",
+            "ancora-prima/tactical"
+          ],
+          "feature": {
+            "key": "ancora-prima/spec-table",
+            "alt": "Military Uniform product range header with a seven-row specification table: construction, fabric types, blends, weight, treatment, coverage and production.",
+            "caption": "Military Uniform specification block, page 06. Each product family uses the same table"
+          }
+        },
+        {
+          "id": "brand-evolution",
+          "compare": true
+        }
+      ],
+      "area": "print",
+      "also": [
+        "identity"
+      ]
+    },
+    {
+      "slug": "sankyu-tech",
+      "number": "03",
+      "title": "Sankyu Tech",
+      "headline": "A fresh set of marketing material every year, plus an event booth, for an ongoing client.",
+      "client": "Sankyu Tech (ST Advance Solutions)",
+      "industry": "",
+      "type": "Marketing material · Event booth",
+      "tags": [
+        "print-documents"
+      ],
+      "year": "2024–2025",
+      "needed": [
+        "Sankyu Tech needs new marketing material every year that still feels like the same company.",
+        "Some things never change: red and navy, the ST Advance Solutions mark, and the line “we serve, we solve, we save”."
+      ],
+      "did": [
+        "2024: soft grain gradients on white stock.",
+        "2025: a pixel grid on red stock, with outlined numerals.",
+        "A 14-page desk calendar with Malaysian public holidays.",
+        "An event booth: fascia, main wall, product wall and counter."
+      ],
+      "delivered": [
+        "Covers for 2024 and 2025",
+        "Spiral notebook",
+        "Paper bag",
+        "Desk calendar, 14 pages",
+        "Event booth"
+      ],
+      "cover": {
+        "key": "sankyu-tech/booth",
+        "alt": "Sankyu Tech event booth in red and navy, with a counter and product wall."
+      },
+      "gallery": [
+        {
+          "key": "sankyu-tech/cover",
+          "alt": "2025 cover: a red pixel grid with navy blocks and the ST mark.",
+          "caption": "2025 cover"
+        },
+        {
+          "key": "sankyu-tech/calendar",
+          "alt": "Desk calendar mock-up with the January page open.",
+          "caption": "Desk calendar"
+        },
+        {
+          "key": "sankyu-tech/notebook",
+          "alt": "Red spiral notebook with the 2025 pixel pattern.",
+          "caption": "Spiral notebook"
+        },
+        {
+          "key": "sankyu-tech/bag",
+          "alt": "Red paper bag with the 2025 pixel pattern.",
+          "caption": "Paper bag"
+        },
+        {
+          "key": "sankyu-tech/cover-2024",
+          "alt": "2024 cover with soft grain gradients in red and navy.",
+          "caption": "2024 cover"
+        },
+        {
+          "key": "sankyu-tech/bag-2024",
+          "alt": "2024 paper bags with red gradients on white stock.",
+          "caption": "2024 paper bag"
+        }
+      ],
+      "sections": [
+        {
+          "id": "booth",
+          "title": "Event booth",
+          "text": "Fascia, main wall, product wall and counter.",
+          "images": [
+            "sankyu-tech/booth"
+          ]
+        },
+        {
+          "id": "covers",
+          "title": "Two years of covers",
+          "text": "2024 used soft grain gradients on white stock. 2025 moved to a pixel grid on red stock, with outlined numerals.",
+          "images": [
+            "sankyu-tech/cover-2024",
+            "sankyu-tech/cover"
+          ]
+        },
+        {
+          "id": "calendar",
+          "title": "Desk calendar",
+          "text": "A 14-page desk calendar with Malaysian public holidays.",
+          "images": [
+            "sankyu-tech/calendar"
+          ]
+        },
+        {
+          "id": "merchandise",
+          "title": "Merchandise",
+          "text": "The same look carried onto a spiral notebook and paper bags.",
+          "images": [
+            "sankyu-tech/notebook",
+            "sankyu-tech/bag",
+            "sankyu-tech/bag-2024"
+          ]
+        }
+      ],
+      "area": "print"
+    },
+    {
+      "slug": "renu-tenaga",
+      "number": "04",
+      "title": "Renu Tenaga",
+      "headline": "A brand for a renewable-energy company that didn’t want to look like every other green brand.",
+      "client": "Renu Tenaga Sdn Bhd",
+      "industry": "Renewable energy",
+      "type": "Brand identity · Brand guidelines",
+      "tags": [
+        "brand-identity",
+        "brand-guidelines"
+      ],
+      "year": "",
+      "needed": [
+        "Green energy brands tend to look the same. Renu Tenaga wanted to stand apart.",
+        "They also needed rules a small team could follow on their own."
+      ],
+      "did": [
+        "Drew a mark from an R and a leaf: the counter becomes the vein of one leaf, the leg becomes a second leaf.",
+        "Set a colour balance of 50% black, 25% yellow and 25% white.",
+        "Chose Futura, in light and medium.",
+        "Designed stationery to show the rules in use."
+      ],
+      "delivered": [
+        "Brand guidelines v1.0, 19 pages",
+        "Logo and mark",
+        "Colour and type rules",
+        "Stationery"
+      ],
+      "cover": {
+        "key": "renu-tenaga/cover",
+        "alt": "Renu Tenaga brand guidelines cover: a leaf outline on yellow-green."
+      },
+      "gallery": [
+        {
+          "key": "renu-tenaga/mark",
+          "alt": "The mark explained: R plus a leaf equals the Renu Tenaga symbol.",
+          "caption": "R + leaf"
+        },
+        {
+          "key": "renu-tenaga/colour",
+          "alt": "Colour balance chart: 50% black, 25% yellow, 25% white.",
+          "caption": "Colour balance"
+        },
+        {
+          "key": "renu-tenaga/type",
+          "alt": "Typography page showing Futura Light and Futura Medium.",
+          "caption": "Type"
+        },
+        {
+          "key": "renu-tenaga/stationery",
+          "alt": "Stationery set with business cards and letterhead.",
+          "caption": "Stationery"
+        }
+      ],
+      "sections": [
+        {
+          "id": "mark",
+          "title": "The mark",
+          "text": "An R and a leaf: the counter becomes the vein of one leaf, and the leg becomes a second leaf.",
+          "images": [
+            "renu-tenaga/mark"
+          ]
+        },
+        {
+          "id": "colour",
+          "title": "Colour",
+          "text": "A fixed balance of 50% black, 25% yellow and 25% white.",
+          "images": [
+            "renu-tenaga/colour"
+          ]
+        },
+        {
+          "id": "type",
+          "title": "Typography",
+          "text": "Futura, in light and medium.",
+          "images": [
+            "renu-tenaga/type"
+          ]
+        },
+        {
+          "id": "applications",
+          "title": "Applications",
+          "text": "Stationery that shows the rules in use.",
+          "images": [
+            "renu-tenaga/stationery"
+          ]
+        }
+      ],
+      "area": "identity"
+    },
+    {
+      "slug": "binaco",
+      "number": "05",
+      "title": "Binaco Construction",
+      "headline": "A 13-page brand book that any supplier can follow.",
+      "client": "Binaco Construction",
+      "industry": "Construction",
+      "type": "Brand guidelines",
+      "tags": [
+        "brand-guidelines"
+      ],
+      "year": "",
+      "needed": [
+        "In construction, a firm is judged on reliability.",
+        "Binaco had no system to show it, so the brand looked different wherever it appeared."
+      ],
+      "did": [
+        "Set the voice: professional, trustworthy and approachable.",
+        "Measured clear space from the mark itself, so it scales with the logo.",
+        "Made four colourways: white, concrete, navy and navy mono.",
+        "Covered colour, type, photography and stationery."
+      ],
+      "delivered": [
+        "Brand book v1.0, 13 pages",
+        "Logo in four colourways"
+      ],
+      "cover": {
+        "key": "binaco/colourways",
+        "alt": "Four Binaco logo colourways: white, concrete, navy and navy mono."
+      },
+      "gallery": [
+        {
+          "key": "binaco/cover",
+          "alt": "Binaco brand book cover over a photo of a concrete building facade.",
+          "caption": "Cover"
+        },
+        {
+          "key": "binaco/voice",
+          "alt": "Voice and tone page with sliders from formal to friendly.",
+          "caption": "How we communicate"
+        },
+        {
+          "key": "binaco/clear-space",
+          "alt": "Logo clear-space diagram measured from the mark.",
+          "caption": "Clear space"
+        },
+        {
+          "key": "binaco/colour",
+          "alt": "Colour page with orange, navy, grey and white swatches.",
+          "caption": "Colour"
+        },
+        {
+          "key": "binaco/photography",
+          "alt": "Photography page with black-and-white architecture photos.",
+          "caption": "Photography"
+        }
+      ],
+      "sections": [
+        {
+          "id": "voice",
+          "title": "Voice",
+          "text": "Professional, trustworthy and approachable.",
+          "images": [
+            "binaco/cover",
+            "binaco/voice"
+          ]
+        },
+        {
+          "id": "mark",
+          "title": "The mark",
+          "text": "Clear space measured from the mark itself, so it scales with the logo. Four colourways: white, concrete, navy and navy mono.",
+          "images": [
+            "binaco/clear-space"
+          ]
+        },
+        {
+          "id": "colour",
+          "title": "Colour",
+          "text": "The colour page sets the palette for every application.",
+          "images": [
+            "binaco/colour"
+          ]
+        },
+        {
+          "id": "photography",
+          "title": "Photography",
+          "text": "Guidance on the kind of photos the brand uses.",
+          "images": [
+            "binaco/photography"
+          ]
+        }
+      ],
+      "area": "identity"
+    },
+    {
+      "slug": "surau-ilham",
+      "number": "06",
+      "title": "Surau Ilham Residence 3",
+      "headline": "A calm, welcoming identity for a neighbourhood surau, from the logo to the notice board.",
+      "client": "Surau Ilham Residence 3",
+      "industry": "Community surau",
+      "type": "Brand identity · Brand guidelines",
+      "tags": [
+        "brand-identity",
+        "brand-guidelines",
+        "print-documents"
+      ],
+      "year": "2026",
+      "needed": [
+        "The surau needed one identity it could use on signage, printed materials and social media.",
+        "It had to feel welcoming and dignified, and be easy for the committee and volunteers to use."
+      ],
+      "did": [
+        "Proposed two logo options for the committee to choose from: Three Pillars and Open Door.",
+        "Finalised Three Pillars: a tall pointed arch between two smaller forms, one community standing together, with a light in the centre and an open doorway.",
+        "Built the mark on a 140 × 150 unit grid and set clear space and minimum sizes.",
+        "Set navy, dark grey and sand from the logo, Plus Jakarta Sans and Mukta Vaani, and a line pattern for print.",
+        "Wrote the voice: warm, clear and respectful, Bahasa Melayu first with English where it helps."
+      ],
+      "delivered": [
+        "Logo proposal, two options",
+        "Brand guidelines v1.0, 36 slides",
+        "Logo pack: 13 versions in SVG, PNG and PDF",
+        "Letterhead, DL envelope and business card",
+        "Announcement poster (A4) and social post templates"
+      ],
+      "cover": {
+        "key": "surau-ilham/cover",
+        "alt": "The Surau Ilham Residence 3 vertical logo in navy on a sand background."
+      },
+      "gallery": [
+        {
+          "key": "surau-ilham/primary",
+          "alt": "The primary horizontal logo: the three-pillar symbol beside the name Surau Ilham Residence 3.",
+          "caption": "Primary logo"
+        },
+        {
+          "key": "surau-ilham/reversed",
+          "alt": "The logo in white on navy, with the tonal line pattern around the edges.",
+          "caption": "Reversed, on navy"
+        },
+        {
+          "key": "surau-ilham/logo-pack",
+          "alt": "Nine logo versions, horizontal, vertical and symbol, each on white, navy, sand, ink or paper.",
+          "caption": "Logo pack, by background"
+        },
+        {
+          "key": "surau-ilham/pattern",
+          "alt": "The brand line pattern in warm gold on a paper background.",
+          "caption": "Pattern for print"
+        },
+        {
+          "key": "surau-ilham/profile-icon",
+          "alt": "The white symbol on a navy circle, used as a profile picture.",
+          "caption": "Profile icon for WhatsApp and social"
+        }
+      ],
+      "sections": [
+        {
+          "id": "mark",
+          "title": "The mark",
+          "text": "Three Pillars: a tall pointed arch between two smaller forms, one community standing together, with a light in the centre and an open doorway. Chosen by the committee from two options and built on a 140 × 150 unit grid.",
+          "images": [
+            "surau-ilham/primary"
+          ]
+        },
+        {
+          "id": "versions",
+          "title": "Logo versions",
+          "text": "Thirteen versions in SVG, PNG and PDF, each paired with the backgrounds it works on, plus a profile icon for WhatsApp and social.",
+          "images": [
+            "surau-ilham/logo-pack",
+            "surau-ilham/reversed",
+            "surau-ilham/profile-icon"
+          ]
+        },
+        {
+          "id": "colour",
+          "title": "Colour, type and pattern",
+          "text": "Navy, dark grey and sand from the logo, Plus Jakarta Sans and Mukta Vaani, and a line pattern for letterheads, envelopes and cards.",
+          "images": [
+            "surau-ilham/pattern"
+          ]
+        },
+        {
+          "id": "voice",
+          "title": "Voice",
+          "text": "Warm, clear and respectful. Bahasa Melayu first, with English where it helps residents understand.",
+          "images": []
+        }
+      ],
+      "area": "identity"
+    },
+    {
+      "slug": "cinema-booking",
+      "number": "07",
+      "title": "Cinema booking",
+      "headline": "An app concept for booking cinema seats in Malaysia, from finding a film to holding the ticket.",
+      "client": "Studio concept",
+      "industry": "Entertainment",
+      "type": "App design · Concept",
+      "tags": [
+        "digital"
+      ],
+      "year": "",
+      "concept": true,
+      "note": "A concept study. Not a shipped product, and no research or results are claimed.",
+      "needed": [
+        "Booking a movie should take a minute. Seat maps, add-ons and payment often make it take ten.",
+        "We asked: what would a calmer booking flow look like?"
+      ],
+      "did": [
+        "Mapped the whole journey: discover, showtime, seats, food, review, pay, ticket.",
+        "Designed six seat states, including “selected by others”.",
+        "Proposed a “best available” seat option.",
+        "Designed for what goes wrong: seat conflicts and failed payments."
+      ],
+      "delivered": [
+        "User flow",
+        "App screens",
+        "Seat-state system"
+      ],
+      "cover": {
+        "key": "cinema-booking/screens",
+        "alt": "Four dark app screens: now showing, seat map, food and drinks, and the ticket."
+      },
+      "gallery": [
+        {
+          "key": "cinema-booking/seats",
+          "alt": "Seat map screen: rows of seats in different states, with the screen at the top.",
+          "caption": "Seat map"
+        }
+      ],
+      "sections": [
+        {
+          "id": "problem",
+          "title": "The problem",
+          "text": "Booking a movie should take a minute. Seat maps, add-ons and payment often make it take ten.",
+          "images": []
+        },
+        {
+          "id": "flow",
+          "title": "User flow",
+          "text": "One journey from start to finish: discover, showtime, seats, food, review, pay, ticket.",
+          "images": []
+        },
+        {
+          "id": "screens",
+          "title": "Key screens",
+          "text": "Now showing, the seat map, food and drinks, and the ticket.",
+          "images": [
+            "cinema-booking/screens"
+          ]
+        },
+        {
+          "id": "details",
+          "title": "Interface details",
+          "text": "Six seat states, including “selected by others”, a “best available” option, and screens for what goes wrong: seat conflicts and failed payments.",
+          "images": [
+            "cinema-booking/seats"
+          ]
+        }
+      ],
+      "area": "concepts"
+    },
+    {
+      "slug": "combover",
+      "number": "08",
+      "title": "The Combover",
+      "headline": "A brand identity concept for a heritage barbershop: a ritual, not just a haircut.",
+      "client": "Studio concept",
+      "industry": "Barbershop & grooming",
+      "type": "Brand identity · Concept",
+      "tags": [
+        "brand-identity",
+        "brand-guidelines"
+      ],
+      "year": "2026",
+      "concept": true,
+      "note": "A concept project, not a commissioned client brand. Shopfront, sign, products and website are mock-ups.",
+      "needed": [
+        "A barbershop for the modern gentleman who values time, care and craft: haircuts, shaves, grooming and massage, by appointment.",
+        "The brand had to feel composed, warm and quietly confident, with heritage in the lettering rather than in costume."
+      ],
+      "did": [
+        "Explored three directions first: The Signwriter, The Part and The Mirror.",
+        "Settled on a heritage system: a stacked wordmark, a T-C-O monogram, a badge and an emblem.",
+        "Set a palette of Forest Green, Warm Ivory, Espresso and Antique Brass, with the logo always in one solid colour.",
+        "Set clear space, minimum sizes and six approved colourways.",
+        "Applied it to a shopfront, hanging sign, product labels, appointment card, cape and website."
+      ],
+      "delivered": [
+        "Brand identity proposal, three directions",
+        "Brand guidelines v1.0",
+        "Logo family: stacked, horizontal, monogram, badge and emblem",
+        "Application mock-ups"
+      ],
+      "cover": {
+        "key": "combover/storefront",
+        "alt": "Mock-up of The Combover shopfront: a forest-green fascia with the wordmark in brass and services listed on the window."
+      },
+      "gallery": [
+        {
+          "key": "combover/wordmark",
+          "alt": "The stacked wordmark: THE between two hairlines above COMBOVER, with a swept R.",
+          "caption": "Primary wordmark"
+        },
+        {
+          "key": "combover/badge",
+          "alt": "Round badge with the T-C-O monogram, ringed by The Combover and Gentlemen’s Grooming Club.",
+          "caption": "Badge"
+        },
+        {
+          "key": "combover/sign",
+          "alt": "Mock-up of a round green hanging sign with the wordmark and monogram in brass.",
+          "caption": "Hanging sign"
+        },
+        {
+          "key": "combover/products",
+          "alt": "Mock-up of grooming oil and matte pomade with black and gold labels.",
+          "caption": "Product labels"
+        },
+        {
+          "key": "combover/card",
+          "alt": "Mock-up of an ivory appointment card: A ritual, not just a haircut.",
+          "caption": "Appointment card"
+        },
+        {
+          "key": "combover/cape",
+          "alt": "Mock-up of a black barber cape with the wordmark and monogram embroidered in gold.",
+          "caption": "Cape"
+        },
+        {
+          "key": "combover/web",
+          "alt": "Mock-up of the website on a laptop: A ritual, not just a haircut, with a book-an-appointment button.",
+          "caption": "Website"
+        }
+      ],
+      "sections": [
+        {
+          "id": "directions",
+          "title": "Directions",
+          "text": "Three first directions were explored: The Signwriter, The Part and The Mirror. The final system is a heritage one.",
+          "images": []
+        },
+        {
+          "id": "mark",
+          "title": "The mark",
+          "text": "A stacked wordmark leads, with a T-C-O monogram, a badge and an emblem for smaller or special uses. Clear space, minimum sizes and six approved colourways are set.",
+          "images": [
+            "combover/wordmark",
+            "combover/badge"
+          ]
+        },
+        {
+          "id": "colour",
+          "title": "Colour",
+          "text": "Forest Green, Warm Ivory, Espresso and Antique Brass. The logo is always one solid colour.",
+          "images": []
+        },
+        {
+          "id": "applications",
+          "title": "Applications",
+          "text": "Shown as mock-ups: a hanging sign, product labels, an appointment card, a cape and a website.",
+          "images": [
+            "combover/sign",
+            "combover/products",
+            "combover/card",
+            "combover/cape",
+            "combover/web"
+          ]
+        }
+      ],
+      "area": "concepts"
+    },
+    {
+      "slug": "kleptocrap",
+      "number": "09",
+      "title": "Kleptocrap",
+      "headline": "Our own Final Year Project game, revisited: the original screens, and a proposed redesign and rebrand as Red Ink.",
+      "client": "Own project · Final Year Project",
+      "industry": "Mobile games",
+      "type": "Game UX · Rebrand · Concept",
+      "tags": [
+        "digital",
+        "brand-identity"
+      ],
+      "year": "",
+      "concept": true,
+      "note": "Before: the original Final Year Project screens, unedited. After: a proposed redesign and a proposed new name, Red Ink. Neither is released, and the new name has not been trademark-checked.",
+      "needed": [
+        "Kleptocrap is a hidden-role party game for six: four Compatriots and two Rogues who secretly steal from public projects.",
+        "This page puts the original Final Year Project screens next to a proposed redesign, so you can see what changed and why."
+      ],
+      "did": [
+        "Reread the original rules like a tabletop game and mapped every journey before touching the screens.",
+        "Redesigned the main game screen so the table stays put and only the tray below it changes: score, current phase and your next action.",
+        "Proposed a new name, Red Ink, from 13 candidates and a shortlist of three.",
+        "Built the identity from one gesture: the accountant’s red correction line, used as logo, game marker and poster device.",
+        "Kept the rules the same. Only the labels and the interface change."
+      ],
+      "delivered": [
+        "UX case study: 15 journeys, 13 screens, 9 game states",
+        "Naming and strategy proposal",
+        "Identity: logo, symbol, app icon, colour and type",
+        "Social carousel and campaign posts"
+      ],
+      "cover": {
+        "key": "kleptocrap/red-ink-hero",
+        "alt": "Red Ink campaign cover: the Kleptocrap name struck through above RED INK, beside a minister silhouette on a red circle."
+      },
+      "gallery": [
+        {
+          "key": "kleptocrap/red-ink-idea",
+          "alt": "Concept post: Every steal leaves a red line, with the last words struck through in red.",
+          "caption": "The idea"
+        },
+        {
+          "key": "kleptocrap/red-ink-system",
+          "alt": "Identity system post: black ledger, red loss, with colour proportions and the Trustees and Skimmers faction marks.",
+          "caption": "Identity system"
+        }
+      ],
+      "compare": {
+        "id": "redesign",
+        "label": "Before and after",
+        "title": "From the original screens to Red Ink",
+        "intro": "The left column is the original Final Year Project, as it was built. The right column is the proposed redesign and rebrand. The game itself, six players, five projects and the same win conditions, does not change.",
+        "before": {
+          "label": "Before",
+          "title": "Kleptocrap · original screens",
+          "images": [
+            {
+              "key": "kleptocrap/screens",
+              "alt": "Three original dark game screens: welcome, the six-player table, and the role reveal.",
+              "caption": "Original screens"
+            },
+            {
+              "key": "kleptocrap/result",
+              "alt": "Original game over screen: Rogue won, with two player avatars.",
+              "caption": "Original game over screen"
+            }
+          ]
+        },
+        "after": {
+          "label": "After",
+          "title": "Red Ink · proposed redesign",
+          "images": [
+            {
+              "key": "kleptocrap/red-ink-hall",
+              "alt": "Proposed game screen with four callouts: score and progress, current phase, the table, and your action.",
+              "caption": "Proposed game screen"
+            },
+            {
+              "key": "kleptocrap/red-ink-logo",
+              "alt": "Red Ink logo system: wordmark with a red correction line, symbol, app icon and the logo on light.",
+              "caption": "Proposed logo system"
+            }
+          ],
+          "text": "The table stays put and only the tray below it changes: score, current phase and your next action."
+        }
+      },
+      "sections": [
+        {
+          "id": "problem",
+          "title": "The problem",
+          "text": "The original screens got the table right, but each phase opened as a pop-up that hid the one before, and the game state disappeared whenever chat was open. The name landed the joke but was hard to own.",
+          "images": []
+        },
+        {
+          "id": "flow",
+          "title": "Game flow",
+          "text": "Fifteen journeys were mapped before any screen was redrawn. Each round runs brief, discuss, pick a team, vote and execute, with a reshuffle if the project fails, and repeats until one side reaches three.",
+          "images": [],
+          "diagram": {
+            "id": "kleptocrap-journeys",
+            "caption": "Journey map from the Red Ink redesign proposal (concept). 15 journeys in four groups",
+            "count": "+10",
+            "foot": "exceptions mapped across them: timeouts, ties, disconnects and join errors.",
+            "groups": [
+              {
+                "title": "Pre-game",
+                "items": [
+                  {
+                    "code": "J01",
+                    "name": "Onboarding"
+                  },
+                  {
+                    "code": "J02",
+                    "name": "Returning player"
+                  },
+                  {
+                    "code": "J03",
+                    "name": "Party of six"
+                  },
+                  {
+                    "code": "J04",
+                    "name": "Secret role"
+                  }
+                ]
+              },
+              {
+                "title": "Round · repeats",
+                "loop": true,
+                "items": [
+                  {
+                    "code": "J05",
+                    "name": "Briefing & leader"
+                  },
+                  {
+                    "code": "J06",
+                    "name": "Discussion",
+                    "time": "30s"
+                  },
+                  {
+                    "code": "J07",
+                    "name": "Team selection",
+                    "time": "10s"
+                  },
+                  {
+                    "code": "J08",
+                    "name": "Team vote",
+                    "time": "10s"
+                  },
+                  {
+                    "code": "J09",
+                    "name": "Execution",
+                    "time": "10s"
+                  },
+                  {
+                    "code": "J10",
+                    "name": "Reshuffle",
+                    "flag": "If failed"
+                  }
+                ]
+              },
+              {
+                "title": "Any time",
+                "note": "Open over any phase. The timer stays visible.",
+                "items": [
+                  {
+                    "code": "J11",
+                    "name": "Score & history"
+                  },
+                  {
+                    "code": "J12",
+                    "name": "Rules & help"
+                  },
+                  {
+                    "code": "J13",
+                    "name": "Leave or drop out"
+                  }
+                ]
+              },
+              {
+                "title": "Post-game",
+                "items": [
+                  {
+                    "code": "J14",
+                    "name": "Results & roles"
+                  },
+                  {
+                    "code": "J15",
+                    "name": "Rematch or exit"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "redesign",
+          "compare": true
+        },
+        {
+          "id": "identity",
+          "title": "Identity",
+          "text": "A proposed new name, Red Ink, chosen from 13 candidates. The identity is built from one gesture, the accountant’s red correction line, used as logo, game marker and poster device.",
+          "images": [],
+          "feature": {
+            "key": "kleptocrap/red-ink-palette",
+            "alt": "Red Ink identity system: a colour bar of Obsidian 70%, Ivory 15%, grey 10% and a thin red share; the two faction marks, Trustees as a square and Skimmers as a slanted red cut; and the typefaces Big Shoulders, Instrument Sans and JetBrains Mono.",
+            "caption": "Identity system (concept): colour ratio, faction marks and typefaces"
+          }
+        }
+      ],
+      "area": "concepts"
+    }
+  ],
+  "areas": [
+    {
+      "id": "identity",
+      "title": "Brand identity & guidelines",
+      "intro": "New marks, the rules that keep them consistent, and the brand books that hand them over."
+    },
+    {
+      "id": "print",
+      "title": "Company profiles & print",
+      "intro": "Documents that buyers read line by line, and print that carries a brand onto paper, booths and merchandise."
+    },
+    {
+      "id": "concepts",
+      "title": "Concepts",
+      "intro": "Our own studies, not client work: a brand for a barbershop, a booking app and a game redesign. Each one is labelled."
+    }
+  ]
+}
