@@ -63,7 +63,10 @@ main > [data-theme="light"] + [data-theme="light"] { border-top: var(--ax-border
   transition: transform var(--ax-duration-standard) var(--ax-ease-snap);
 }
 .menu__link:hover .menu__text { transform: translateX(var(--ax-space-3)); }
-.menu__link[aria-current="page"] .menu__text { color: var(--ax-color-action-signal); }
+.menu__link[aria-current="page"] .menu__text {
+  color: var(--ax-ink); padding: 0 0.08em;
+  background: linear-gradient(var(--ax-lime-500), var(--ax-lime-500)) no-repeat 0 62% / 100% 78%;
+}
 .menu__foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ax-space-4); margin-top: var(--ax-space-7); }
 .menu__foot .label { color: var(--ax-color-text-secondary); }
 .js .menu.is-open .menu__link { animation: ax-fade var(--ax-duration-slow) var(--ax-ease-snap) both; }
@@ -707,8 +710,8 @@ body:has(main > :last-child[data-theme="dark"]) .footer-panel { border: var(--ax
 .fcta__link:hover .fcta__btn { transform: translateX(var(--ax-space-2)); }
 .fcta__link:focus-visible { outline: var(--ax-focus-ring-width) solid var(--ax-ink); outline-offset: calc(-1 * var(--ax-space-3)); }
 @media (min-width: 1024px) { .fcta__foot { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
-.footer-panel[data-theme="light"] { background: var(--ax-color-background-primary); color: var(--ax-color-text-primary); }
-.footer-panel[data-theme="light"] .footer-panel__cols { margin-top: 0; border-top: 0; }
+.footer-panel { background: var(--ax-color-background-primary); color: var(--ax-color-text-primary); }
+.footer-panel .footer-panel__cols { margin-top: 0; border-top: 0; }
 
 /* 23.9 · Reduced motion: everything is simply there */
 @media (prefers-reduced-motion: reduce) {
@@ -724,4 +727,134 @@ body:has(main > :last-child[data-theme="dark"]) .footer-panel { border: var(--ax
   padding: 0 0.08em; color: var(--ax-ink);
   background: linear-gradient(var(--ax-lime-500), var(--ax-lime-500)) no-repeat 0 62% / 100% 78%;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* =========================================================================
+   24 · Phone copy and layout (under 600px)
+   Shorter lines replace long ones (.copy-short); secondary detail steps back (.m-hide).
+   Type sizes are not reduced: the copy gets shorter instead.
+   ========================================================================= */
+.copy-short { display: none; }
+.svc__fit-toggle { list-style: none; }
+.svc__fit-toggle::-webkit-details-marker { display: none; }
+@media (min-width: 600px) {
+  .svc__fit-toggle { pointer-events: none; }
+}
+@media (max-width: 599px) {
+  .copy-full, .m-hide, .mani__w--more { display: none !important; }
+  .copy-short { display: inline; }
+
+  /* Hero: headline, line and buttons in the first screen, with the reel peeking in. */
+  .lhero__inner { padding-top: calc(var(--ax-nav-height) + var(--ax-space-4)); padding-bottom: var(--ax-space-6); }
+  .lhero__labels { padding-bottom: var(--ax-space-3); }
+  .lhero__foot { gap: var(--ax-space-5); }
+  .lhero .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ax-space-3); }
+  .lhero .btn-row .btn { justify-content: center; }
+  .reel__media { height: 240px; }
+
+  /* Statement and sections: less air between short blocks. */
+  .mani--light { padding-block: var(--ax-space-8); }
+  .srv, .wsel { padding-block: var(--ax-space-8); }
+  .wgrid > .wcard:nth-child(n + 5) { display: none; }
+
+  /* Services: one short line per service, the fit list folds away, related work scrolls sideways. */
+  .svc { padding-block: var(--ax-space-8); }
+  .svc__art { margin-bottom: var(--ax-space-5); }
+  .svc__fitbox { align-self: stretch; width: 100%; border-block: var(--ax-border-width-1) solid var(--ax-color-border-default); }
+  .svc__fit-toggle { display: flex; justify-content: space-between; align-items: center; min-height: 48px; cursor: pointer; margin: 0; }
+  .svc__fit-toggle::after { content: "+"; font-size: 1.25rem; line-height: 1; }
+  .svc__fitbox[open] .svc__fit-toggle::after { content: "−"; }
+  .showcase--mini { padding-block: var(--ax-space-5) var(--ax-space-7); }
+  .cards--mini { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--ax-grid-margin)); padding-inline: var(--ax-grid-margin);
+    scroll-padding-inline: var(--ax-grid-margin); }
+  .cards--mini::-webkit-scrollbar { display: none; }
+  .cards--mini > .cards__item { scroll-snap-align: start; }
+  .index-row { padding-block: var(--ax-space-4); }
+
+  /* Studio: one line per trait and step. */
+  .traits .trait, .approach-row { padding-block: var(--ax-space-5); }
+  .about-strip { margin-bottom: 0; }
+}
+
+/* =========================================================================
+   25 · Solid colour environments and shapes
+   Lime → Paper → Ink → Paper → Ink → Lime + Ink. No gradients, glows or blur:
+   each environment is one solid colour, meeting the next on a straight edge.
+   ========================================================================= */
+
+/* 25.1 · Opening environments: solid Lime. */
+main > .lhero[data-theme="signal"], main > .page-head[data-theme="signal"], main > .case-head[data-theme="signal"], main > .hero--short[data-theme="signal"] { background: var(--ax-lime-500); }
+.page-head .gridlines { opacity: 0.4; }
+/* On Lime the highlight flips: Lime type on an Ink bar. */
+.lhero[data-theme="signal"] .hl { color: var(--ax-lime-500); }
+.lhero[data-theme="signal"] .hl::before { background: var(--ax-ink); }
+[data-theme="signal"] .signal-text:has(> .tt__mark) { color: var(--ax-ink); }
+[data-theme="signal"] .tt__mark {
+  padding: 0 0.08em; color: var(--ax-lime-500);
+  background: linear-gradient(var(--ax-ink), var(--ax-ink)) no-repeat 0 62% / 100% 78%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* 25.2 · Sections meet edge to edge: each colour environment ends on a crisp straight line. */
+main > .page-head + *, main > .case-head + * { background-color: var(--ax-color-background-primary); }
+.about-strip-wrap { padding-bottom: var(--ax-space-6); }
+
+/* 25.3 · Footer: a solid Lime block above a solid Ink block. */
+.site-footer { background: transparent !important; padding: 0; }
+.site-footer .fcta, .fcta__link { background: var(--ax-lime-500); }
+.footer-panel { border: 0 !important; }
+
+/* 25.6 · Service rows on Ink: a solid Lime shape fills from the row's edge; a Lime dot marks it. */
+.srow__link::before { background: var(--ax-lime-500); }
+.srow__link:hover .srow__title, .srow__link:focus-visible .srow__title { color: var(--ax-ink); }
+.srow__no { position: relative; }
+.srow__no::after {
+  content: ""; position: absolute; left: calc(100% + var(--ax-space-2)); top: 0.85em; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ax-lime-500); transform: scale(0); transition: transform var(--ax-duration-standard) var(--ax-ease-snap);
+}
+.srow__link:hover .srow__no::after { transform: scale(1); background: var(--ax-ink); }
+
+/* Client logos on Ink: shown as light marks. */
+[data-theme="dark"] .logo-marquee__link img { filter: grayscale(1) invert(1); opacity: 0.6; }
+[data-theme="dark"] .logo-marquee__link:hover img, [data-theme="dark"] .logo-marquee__link:focus-visible img { filter: grayscale(1) invert(1); opacity: 1; }
+
+/* 25.8 · Header follows the environment beneath it (JS sets its data-theme). */
+.site-header__logo .logo--rev { display: none; }
+.site-header[data-theme="dark"] .logo--ink { display: none; }
+.site-header[data-theme="dark"] .logo--rev { display: block; }
+.site-header[data-theme="signal"] .topnav__link[aria-current="page"]::after { background: var(--ax-ink); }
+
+/* 25.9 · Cursor shape (mouse only): a solid dot that grows into a Lime disc over work. */
+.cursor { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cursor {
+    display: grid; place-items: center; position: fixed; z-index: 90; left: 0; top: 0; pointer-events: none;
+    width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+    background: var(--ax-ink); color: var(--ax-ink); opacity: 0;
+    font-family: var(--ax-font-family-mono, monospace); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: width var(--ax-duration-standard) var(--ax-ease-snap), height var(--ax-duration-standard) var(--ax-ease-snap),
+      margin var(--ax-duration-standard) var(--ax-ease-snap), background-color var(--ax-duration-fast), opacity var(--ax-duration-fast);
+  }
+  .cursor.is-on { opacity: 1; }
+  .cursor.is-dark { background: var(--ax-lime-500); }
+  .cursor.is-link { width: 40px; height: 40px; margin: -20px 0 0 -20px; background: transparent; border: 2px solid currentColor; }
+  .cursor.is-dark.is-link { color: var(--ax-lime-500); }
+  .cursor.is-view { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: var(--ax-lime-500); border: 0; color: var(--ax-ink); }
+  .cursor__label { opacity: 0; transition: opacity var(--ax-duration-fast); }
+  .cursor.is-view .cursor__label { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srow__no::after { transition: none; }
+}
+
+/* 25.11 · Scroll colour (homepage only): every section shares one solid colour that moves to the next section's
+   colour as that section scrolls in (JS sets --stage on <html> and adds .tone), so sections never
+   meet on a hard edge. Halfway through, every section takes the incoming section's theme, so text
+   and buttons always suit the colour behind them. The footer links stay solid Ink under the Lime. Without JS or with reduced motion,
+   each section simply keeps its own solid colour. */
+html.tone main, html.tone main > [data-theme],
+html.tone .site-footer .fcta, html.tone .site-footer .fcta__link {
+  background-color: var(--stage);
 }

@@ -165,7 +165,8 @@
       "area": "identity",
       "also": [
         "print"
-      ]
+      ],
+      "headlineShort": "A new mark and a 33-page company profile for a uniform supplier."
     },
     {
       "slug": "ancora-prima",
@@ -470,7 +471,8 @@
       "area": "print",
       "also": [
         "identity"
-      ]
+      ],
+      "headlineShort": "One idea in its own name, the P inside the A, built into a full brand."
     },
     {
       "slug": "sankyu-tech",
@@ -1253,24 +1255,28 @@
           }
         }
       ],
-      "area": "concepts"
+      "area": "concepts",
+      "headlineShort": "Our Final Year Project game, revisited and rebranded as Red Ink."
     }
   ],
   "areas": [
     {
       "id": "identity",
       "title": "Brand identity & guidelines",
-      "intro": "New marks, the rules that keep them consistent, and the brand books that hand them over."
+      "intro": "New marks, the rules that keep them consistent, and the brand books that hand them over.",
+      "introShort": "New marks, and the rules that keep them consistent."
     },
     {
       "id": "print",
       "title": "Company profiles & print",
-      "intro": "Documents that buyers read line by line, and print that carries a brand onto paper, booths and merchandise."
+      "intro": "Documents that buyers read line by line, and print that carries a brand onto paper, booths and merchandise.",
+      "introShort": "Documents buyers read closely, and print that carries a brand."
     },
     {
       "id": "concepts",
       "title": "Concepts",
-      "intro": "Our own studies, not client work: a brand for a barbershop, a booking app and a game redesign. Each one is labelled."
+      "intro": "Our own studies, not client work: a brand for a barbershop, a booking app and a game redesign. Each one is labelled.",
+      "introShort": "Our own studies, not client work. Each one is labelled."
     }
   ]
 }

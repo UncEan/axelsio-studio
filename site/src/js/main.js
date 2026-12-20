@@ -22,6 +22,7 @@
       toggle.setAttribute('aria-expanded', 'true');
       document.documentElement.classList.add('nav-open');
       header.classList.add('is-scrolled');
+      header.dataset.theme = 'dark';  /* the menu sheet is always dark */
       requestAnimationFrame(function () { sheet.classList.add('is-open'); });
       if (document.activeElement !== toggle) toggle.focus();
     };
@@ -46,10 +47,98 @@
       }
     });
   }
+  /* The header takes the theme of whatever sits under it: Lime at the top, dark further down. */
+  var mainEl = document.getElementById('main');
+  var opening = mainEl && mainEl.firstElementChild;
+  var setHead = function () { if (mainEl && opening) mainEl.style.setProperty('--head-h', opening.offsetHeight + 'px'); };
+  var themeUnder = function () {
+    if (!header) return;
+    var y = header.offsetHeight + 1, x = Math.round(window.innerWidth / 2);
+    var el = document.elementFromPoint(x, y), t = null;
+    while (el && el !== document.body) {
+      if (el !== header && !header.contains(el) && el.dataset && el.dataset.theme) { t = el.dataset.theme; break; }
+      el = el.parentElement;
+    }
+    if (t && header.dataset.theme !== t) header.dataset.theme = t;
+  };
   function onScroll() {
     if (!header || document.documentElement.classList.contains('nav-open')) return;
     header.classList.toggle('is-scrolled', window.scrollY > 40);
+    themeUnder();
   }
+  /* Scroll colour: one solid colour for the page that moves from each section's colour to the next
+     as that section's top travels from 80% to 35% of the screen. Halfway, every section switches to
+     the incoming theme so text always reads against the colour behind it. */
+  var stageEls = [].slice.call(document.querySelectorAll('main > *, .site-footer .fcta'));
+  // Homepage only (it opens with .lhero); every other page keeps static solid section colours.
+  if (mainEl && mainEl.querySelector(':scope > .lhero') && stageEls.length > 1 && !reduceMotion) {
+    var rgb = function (el) {
+      var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      return m && (m.length < 4 || +m[3] > 0) ? [+m[0], +m[1], +m[2]] : null;
+    };
+    var baseCol = rgb(mainEl) || [241, 241, 236], baseTheme = mainEl.dataset.theme || 'light';
+    var cols = stageEls.map(function (el) { return rgb(el) || baseCol; });
+    var themes = stageEls.map(function (el) { return el.dataset.theme || baseTheme; });
+    var themed = [mainEl].concat(stageEls.filter(function (el) { return el.dataset.theme; }));
+    var root = document.documentElement, stageTick = false, current = null;
+    var stage = function () {
+      var vh = window.innerHeight, y = window.scrollY;
+      var maxY = document.documentElement.scrollHeight - vh, k = 0, p = 1, prevEnd = 0;
+      for (var i = 1; i < stageEls.length; i++) {
+        var topDoc = stageEls[i].getBoundingClientRect().top + y;
+        // Starts when the section's top reaches 80% of the screen and ends at 35%, but never before the
+        // page is scrolled (so the opening colour shows at the top) and always by the end of the page.
+        // Short sections on the first screen take turns rather than all changing at once.
+        var s0 = Math.max(prevEnd, topDoc - vh * 0.8), s1 = Math.max(s0 + vh * 0.25, topDoc - vh * 0.35);
+        if (s1 > maxY) { s1 = maxY; s0 = Math.max(0, Math.min(s0, s1 - vh * 0.25)); }
+        if (s1 <= s0) s1 = s0 + 1;
+        prevEnd = s1;
+        if (y < s0) break;
+        k = i; p = Math.min(1, (y - s0) / (s1 - s0));
+      }
+      var from = cols[k > 0 ? k - 1 : 0], to = cols[k];
+      var mix = from.map(function (f, n) { return Math.round(f + (to[n] - f) * p); });
+      root.style.setProperty('--stage', 'rgb(' + mix.join(',') + ')');
+      var t = (k > 0 && p < 0.5) ? themes[k - 1] : themes[k];
+      if (t !== current) { current = t; themed.forEach(function (el) { el.dataset.theme = t; }); themeUnder(); }
+      stageTick = false;
+    };
+    stage();
+    root.classList.add('tone');
+    window.addEventListener('scroll', function () { if (!stageTick) { stageTick = true; requestAnimationFrame(stage); } }, { passive: true });
+    window.addEventListener('resize', stage);
+  }
+
+  /* Cursor shape (fine pointers only): a dot that rings links and grows into a Lime disc over work. */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion) {
+    var cur = document.createElement('div');
+    cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<span class="cursor__label">View</span>';
+    document.body.appendChild(cur);
+    var cx = 0, cy = 0, tx = 0, ty = 0, raf = 0;
+    var move = function () {
+      cx += (tx - cx) * 0.35; cy += (ty - cy) * 0.35;
+      cur.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+      raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) ? requestAnimationFrame(move) : 0;
+    };
+    document.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType !== 'mouse') return;
+      tx = ev.clientX; ty = ev.clientY;
+      if (!cur.classList.contains('is-on')) { cx = tx; cy = ty; cur.classList.add('is-on'); }
+      var t = ev.target, view = t.closest && t.closest('.wcard__link, .reel a, .work-row a, .showcase a');
+      var link = !view && t.closest && t.closest('a, button, summary, [role="button"]');
+      var themed = t.closest && t.closest('[data-theme]');
+      cur.classList.toggle('is-view', !!view);
+      cur.classList.toggle('is-link', !!link);
+      cur.classList.toggle('is-dark', !!themed && themed.dataset.theme === 'dark');
+      if (!raf) raf = requestAnimationFrame(move);
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { cur.classList.remove('is-on'); });
+  }
+
+  setHead();
+  window.addEventListener('resize', function () { setHead(); themeUnder(); });
+  window.addEventListener('load', setHead);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -119,8 +208,9 @@
       if (wordBox) {
         var b = wordBox.getBoundingClientRect(), vh = window.innerHeight;
         var p = Math.min(1, Math.max(0, (vh * 0.85 - b.top) / (b.height + vh * 0.35)));
-        var n = Math.round(p * words.length);
-        words.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
+        var shown = [].filter.call(words, function (w) { return w.offsetParent !== null; });  /* phones show a shorter statement */
+        var n = Math.round(p * shown.length);
+        shown.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
       }
     };
     var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
@@ -130,6 +220,14 @@
   } else {
     document.querySelectorAll('[data-words] .mani__w').forEach(function (w) { w.classList.add('is-lit'); });
   }
+
+  /* 01e · Folding lists: open from 600px up, folded on phones ------------ */
+  var wide = window.matchMedia('(min-width: 600px)');
+  var syncFolds = function () {
+    document.querySelectorAll('details[data-open-wide]').forEach(function (d) { d.open = wide.matches; });
+  };
+  syncFolds();
+  if (wide.addEventListener) wide.addEventListener('change', syncFolds);
 
   /* 02 · Scroll reveals (once, slow, ease-snap) --------------------------- */
   var reveals = document.querySelectorAll('.reveal');

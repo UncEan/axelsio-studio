@@ -148,6 +148,13 @@ def button(text: str, href: str, variant: str = "primary", size: str = "md", wit
     return f'<a class="btn btn--{variant} btn--{size}{(" " + extra) if extra else ""}" href="{e(href)}"><span>{e(text)}</span>{a}</a>'
 
 
+def fit(full: str, short: str = "") -> str:
+    """Copy that tightens on phones: the full line from 600px up, a shorter line below. Same message, fewer words."""
+    if not short or short == full:
+        return e(full)
+    return f'<span class="copy-full">{e(full)}</span><span class="copy-short">{e(short)}</span>'
+
+
 def label(text: str, cls: str = "", tag: str = "p") -> str:
     return f'<{tag} class="label{(" " + cls) if cls else ""}">{e(text)}</{tag}>'
 
@@ -260,7 +267,8 @@ def header(path: str) -> str:
 <header class="site-header" data-theme="light">
   <div class="site-header__inner">
     <a class="site-header__logo" href="/" aria-label="Axelsio Studio — home">
-      <img src="/assets/brand/logo-horizontal-ink.svg" width="141" height="20" alt="">
+      <img class="logo--ink" src="/assets/brand/logo-horizontal-ink.svg" width="141" height="20" alt="">
+      <img class="logo--rev" src="/assets/brand/logo-horizontal-reversed.svg" width="141" height="20" alt="">
     </a>
     <nav class="topnav" aria-label="Main">
       <ul class="topnav__list">{topnav}</ul>
@@ -273,7 +281,7 @@ def header(path: str) -> str:
       </button>
     </div>
   </div>
-  <div class="menu" id="mobile-nav" hidden>
+  <div class="menu" id="mobile-nav" data-theme="dark" hidden>
     <div class="menu__inner">
       <ul class="menu__shots" aria-hidden="true">{shots}</ul>
       <nav class="menu__nav" aria-label="Menu">
@@ -315,13 +323,13 @@ def footer() -> str:
         <span class="label fcta__label">Have an idea?</span>
         <span class="fcta__title" id="fcta-title"><span class="tt__bold">Let’s make something</span> <span class="tt__thin">good together.</span></span>
         <span class="fcta__foot">
-          <span class="fcta__lead">Tell us a little about your brand, website or app. We’ll reply by email.</span>
+          <span class="fcta__lead">{fit("Tell us a little about your brand, website or app. We’ll reply by email.", "Tell us your idea. We’ll reply by email.")}</span>
           <span class="fcta__btn">Start a conversation {arrow()}</span>
         </span>
       </span>
     </a>
   </section>
-  <div class="footer-panel" data-theme="light">
+  <div class="footer-panel" data-theme="dark">
     <div class="container footer-panel__inner">
       <div class="grid footer-panel__cols">
         <div class="d-col-4 t-col-8 m-col-4">{label("Pages", "footer-col__title", "h2")}<ul class="footer-panel__pages">{pages}</ul></div>
@@ -329,7 +337,7 @@ def footer() -> str:
         <div class="d-col-2 d-start-11 t-col-4 m-col-4">{label("Contact", "footer-col__title", "h2")}<ul class="footer-panel__list">{''.join(contact_rows)}</ul></div>
       </div>
       <div class="site-footer__bottom">
-        <a href="/" aria-label="Axelsio Studio — home"><img src="/assets/brand/logo-horizontal-ink.svg" width="141" height="20" alt=""></a>
+        <a href="/" aria-label="Axelsio Studio — home"><img src="/assets/brand/logo-horizontal-reversed.svg" width="141" height="20" alt=""></a>
         <p>© {year} {e(SITE["legalName"])}{reg} · {e(SITE["location"])}</p>
         <p><a class="link-plain" href="/privacy/">Privacy policy</a></p>
       </div>
@@ -410,7 +418,7 @@ def page(path: str, title: str, description: str, body: str, *, og_type: str = "
 </head>
 <body>
 {header(path)}
-<main id="main" tabindex="-1">
+<main id="main" tabindex="-1" data-theme="light">
 {body}
 </main>
 {footer()}
@@ -419,7 +427,7 @@ def page(path: str, title: str, description: str, body: str, *, og_type: str = "
 """
 
 
-def page_intro(ident: str, h1: str, lead: str, extra: str = "") -> str:
+def page_intro(ident: str, h1: str, lead: str, extra: str = "", lead_m: str = "") -> str:
     """Dark page head: label, two-tone title ("Line one|line two"), short lead on the right."""
     l1, _, l2 = h1.partition("|")
     return f"""
@@ -429,7 +437,7 @@ def page_intro(ident: str, h1: str, lead: str, extra: str = "") -> str:
     {label(ident)}
     <div class="grid page-head__grid">
       <div class="d-col-8 t-col-8">{two_tone(l1, l2, "h1", "page-head__title")}</div>
-      <p class="lead d-col-4 d-start-9 t-col-6 page-head__lead">{e(lead)}</p>
+      <p class="lead d-col-4 d-start-9 t-col-6 page-head__lead">{fit(lead, lead_m)}</p>
     </div>
     {extra}
   </div>
@@ -456,11 +464,11 @@ def tile(p: dict, ratio: str = "4x3", heading: str = "h3", sizes: str = "(min-wi
 </article>"""
 
 
-PROCESS = [
-    ("Talk", "Tell us about your business and what you need. We’ll ask plenty of questions."),
-    ("Plan", "We agree on what we’re making, how long it takes and what it costs. No surprises later."),
-    ("Design", "We design, show you early, and refine it together until it feels right."),
-    ("Hand over", "You get the finished files and simple rules, so your team can use them with confidence."),
+PROCESS = [  # (step, full line, phone line)
+    ("Talk", "Tell us about your business and what you need. We’ll ask plenty of questions.", "Tell us what you need. We’ll ask lots of questions."),
+    ("Plan", "We agree on what we’re making, how long it takes and what it costs. No surprises later.", "We agree on what, when and how much. No surprises."),
+    ("Design", "We design, show you early, and refine it together until it feels right.", "We show you early and refine it together."),
+    ("Hand over", "You get the finished files and simple rules, so your team can use them with confidence.", "You get the files, plus simple rules for using them."),
 ]
 
 
@@ -468,8 +476,8 @@ def process_steps(steps, heading_tag: str = "h3", compact: bool = False) -> str:
     cells = "".join(
         f'<li class="step reveal"><span class="label step__no">{i:02d}</span>'
         f'<{heading_tag} class="{"h4" if compact else "h3"} step__title">{e(t)}</{heading_tag}>'
-        f'<p class="step__text">{e(d)}</p></li>'
-        for i, (t, d) in enumerate(steps, 1))
+        f'<p class="step__text">{fit(st[1], st[2] if len(st) > 2 else "")}</p></li>'
+        for i, st in enumerate(steps, 1) for t in [st[0]])
     return f'<ol class="steps{" steps--compact" if compact else ""}">{cells}</ol>'
 
 
@@ -620,7 +628,7 @@ def service_row(s: dict) -> str:
   <a class="srow__link" href="/services/#{s['slug']}">
     <span class="label srow__no">{e(s['number'])}</span>
     <span class="srow__title">{e(s['title'])}</span>
-    <span class="srow__text">{e(s['summary'])}</span>
+    <span class="srow__text">{fit(s['summary'], s['problem'])}</span>
     <span class="srow__media" aria-hidden="true">{img(dict(ref, alt=""), "(min-width: 1024px) 22vw, 30vw")}</span>
     <span class="srow__arrow" aria-hidden="true">{arrow()}</span>
   </a>
@@ -631,7 +639,9 @@ def home() -> str:
     P = PROJECT_BY_SLUG
     manifesto = ("We help Malaysian businesses look as good as they really are. Logos, guidelines, company profiles, "
                  "websites and apps, designed with care and built to last.")
-    mani = " ".join(f'<span class="mani__w">{e(w)}</span>' for w in manifesto.split(" "))
+    lead_words = len("We help Malaysian businesses look as good as they really are.".split(" "))  # the phone version stops here
+    mani = " ".join(f'<span class="mani__w{" mani__w--more" if i >= lead_words else ""}">{e(w)}</span>'
+                    for i, w in enumerate(manifesto.split(" ")))
     reel = [P[s] for s in ["wira-sakti", "renu-tenaga", "ancora-prima", "sankyu-tech", "surau-ilham", "binaco", "cinema-booking", "kleptocrap"]]
     reel_html = "".join(reel_item(p, i < 3) for i, p in enumerate(reel))
     show = [P[s] for s in ["wira-sakti", "ancora-prima", "renu-tenaga", "sankyu-tech", "surau-ilham", "cinema-booking"]]
@@ -644,14 +654,14 @@ def home() -> str:
   <div class="container lhero__inner">
     <div class="lhero__labels">
       {label("Axelsio Studio · Design studio in Malaysia")}
-      {label("Brands · Websites · Digital products")}
+      {label("Brands · Websites · Digital products", "m-hide")}
     </div>
     <h1 class="lhero__title" id="hero-title">
       <span class="lhero__line">Good ideas</span>
       <span class="lhero__line">deserve <mark class="hl">good design.</mark></span>
     </h1>
     <div class="lhero__foot">
-      <p class="lead lhero__lead">We design brands, websites and digital products that help businesses move forward.</p>
+      <p class="lead lhero__lead">{fit("We design brands, websites and digital products that help businesses move forward.", "Brands, websites and apps that move businesses forward.")}</p>
       <div class="btn-row">
         {button("See our work", "/work/", "primary", "lg", True)}
         {button("Let’s talk", "/contact/", "secondary", "lg")}
@@ -663,7 +673,7 @@ def home() -> str:
   </div>
 </section>
 
-<section class="mani mani--light" data-theme="light" aria-labelledby="mani-title">
+<section class="mani mani--light" data-theme="signal" aria-labelledby="mani-title">
   <div class="container">
     {label("Who we are", "mani__label")}
     <h2 class="visually-hidden" id="mani-title">Who we are</h2>
@@ -672,7 +682,7 @@ def home() -> str:
   </div>
 </section>
 
-<section class="srv" data-theme="light" aria-labelledby="srv-title">
+<section class="srv" data-theme="dark" aria-labelledby="srv-title">
   <div class="container">
     <div class="sec-head">
       <h2 class="sec-head__title" id="srv-title"><span class="tt__bold">What we</span> <span class="tt__thin">do</span></h2>
@@ -690,7 +700,7 @@ def home() -> str:
       <span class="label sec-head__count">({len(show):02d}/{total:02d})</span>
       {button("All work", "/work/", "tertiary", "md", True, "sec-head__link")}
     </div>
-    <p class="wsel__text">Logos, guidelines, company profiles and marketing material for real businesses, plus a few concepts of our own.</p>
+    <p class="wsel__text">{fit("Logos, guidelines, company profiles and marketing material for real businesses, plus a few concepts of our own.", "Real work for real businesses, plus a few concepts of our own.")}</p>
     <ul class="wgrid">{cards}</ul>
     <div class="wsel__more">{button(f"See all {total} projects", "/work/", "primary", "lg", True)}</div>
   </div>
@@ -730,9 +740,9 @@ def work_row(p: dict, eager: bool = False) -> str:
   <div class="work-row__body">
     <p class="label work-row__meta"><span class="mono">{p['number']}</span> · {e(p['type'])}{concept_pill(p)}</p>
     <h3 class="work-row__name" id="w-{p['slug']}"><a href="/work/{p['slug']}/">{e(p['title'])}</a></h3>
-    <p class="work-row__intro">{e(p['headline'])}</p>
-    <p class="label work-row__inside-label">Inside</p>
-    <ul class="work-row__inside">{links}</ul>
+    <p class="work-row__intro">{fit(p['headline'], p.get('headlineShort', ''))}</p>
+    <p class="label work-row__inside-label m-hide">Inside</p>
+    <ul class="work-row__inside m-hide">{links}</ul>
   </div>
 </article>"""
 
@@ -753,13 +763,13 @@ def work_index() -> str:
             links = " · ".join(f'<a class="link-plain" href="/work/{p["slug"]}/">{e(p["title"])}</a>' for p in also)
             also_html = f'<p class="area__also"><span class="label">Also in this area</span> {links}</p>'
         groups.append(f"""
-<section class="area" id="{a['id']}" aria-labelledby="{a['id']}-title" data-theme="light">
+<section class="area" id="{a['id']}" aria-labelledby="{a['id']}-title" data-theme="{'dark' if a['id'] == 'concepts' else 'light'}">
   <div class="container">
     <div class="grid area__head">
       <p class="label area__num d-col-3 t-col-2">{n:02d} / {len(AREAS):02d}</p>
       <div class="d-col-8 d-start-5 t-col-6">
         <h2 class="area__title" id="{a['id']}-title">{e(a['title'])}</h2>
-        <p class="area__intro">{e(a['intro'])}</p>
+        <p class="area__intro">{fit(a['intro'], a.get('introShort', ''))}</p>
         {also_html}
       </div>
     </div>
@@ -767,7 +777,8 @@ def work_index() -> str:
   </div>
 </section>""")
     body = f"""{page_intro("Work", "Our|work",
-        "Logos, brand guidelines, company profiles, print and app designs. Most are for clients in Malaysia; a few are concepts of our own, and we label those clearly.")}
+        "Logos, brand guidelines, company profiles, print and app designs. Most are for clients in Malaysia; a few are concepts of our own, and we label those clearly.",
+        lead_m="Brands, profiles, print and apps, mostly for Malaysian clients. Concepts are labelled.")}
 <nav class="area-nav" aria-label="Areas of work" data-theme="light">
   <div class="container"><ul class="area-nav__list">{nav}</ul></div>
 </nav>
@@ -1039,7 +1050,7 @@ def case_study(p: dict, nxt: dict) -> str:
     <a class="link-tertiary" href="#main">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </section>
-<section class="next-band" data-theme="light" aria-label="Next project">
+<section class="next-band" data-theme="dark" aria-label="Next project">
   <a class="next-band__link" href="/work/{nxt['slug']}/">
     <span class="container next-band__text">
       {label("Next project")}
@@ -1058,7 +1069,7 @@ def services_page() -> str:
     P = PROJECT_BY_SLUG
     idx = "".join(
         f'<li><a class="index-row" href="#{s["slug"]}"><span class="label">{s["number"]}</span>'
-        f'<span class="h4">{e(s["title"])}</span><span class="index-row__text">{e(s["problem"])}</span>{arrow()}</a></li>'
+        f'<span class="h4">{e(s["title"])}</span><span class="index-row__text m-hide">{e(s["problem"])}</span>{arrow()}</a></li>'
         for s in SERVICES)
     blocks = []
     for n, s in enumerate(SERVICES):
@@ -1075,13 +1086,15 @@ def services_page() -> str:
       <div class="svc__copy">
         {label(f"{s['number']} — {s['problem']}")}
         {two_tone(t1, t2, "h2", "svc__title", f"{s['slug']}-title")}
-        <p class="lead">{e(s['intro'])}</p>
+        <p class="lead">{fit(s['intro'], s.get('introShort', ''))}</p>
         <div class="svc__cols">
-          <div><h3 class="label col-block__title">What we do</h3><ul class="list-rule">{''.join(f'<li>{e(x)}</li>' for x in s['whatWeDo'])}</ul></div>
+          <div class="m-hide"><h3 class="label col-block__title">What we do</h3><ul class="list-rule">{''.join(f'<li>{e(x)}</li>' for x in s['whatWeDo'])}</ul></div>
           <div><h3 class="label col-block__title">What you get</h3><ul class="list-rule">{''.join(f'<li>{e(x)}</li>' for x in s['deliverables'])}</ul></div>
         </div>
-        <h3 class="label col-block__title">A good fit if</h3>
-        <ul class="list-rule svc__fit">{''.join(f'<li>{e(x)}</li>' for x in s['whenToEngage'])}</ul>
+        <details class="svc__fitbox" data-open-wide>
+          <summary class="label col-block__title svc__fit-toggle">A good fit if</summary>
+          <ul class="list-rule svc__fit">{''.join(f'<li>{e(x)}</li>' for x in s['whenToEngage'])}</ul>
+        </details>
         {button(f"Talk to us about {s['short'].lower()}", "/contact/?service=" + s['slug'], "primary", "md", True)}
       </div>
     </div>
@@ -1091,12 +1104,13 @@ def services_page() -> str:
   <div class="container">{label("Work we’ve done · " + s['title'])}<ul class="cards cards--mini">{rel}</ul></div>
 </section>""")
     body = f"""{page_intro("Services", "What|we do",
-        "We help businesses with four things: their logo, the rules for using it, the documents that win work, and the screens people use. Pick one, or let us help with all of it.")}
+        "We help businesses with four things: their logo, the rules for using it, the documents that win work, and the screens people use. Pick one, or let us help with all of it.",
+        lead_m="Four ways we help. Pick one, or let us help with all of it.")}
 <section class="section" data-theme="light" aria-label="Services index">
   <div class="container"><ul class="index-list">{idx}</ul></div>
 </section>
 {''.join(blocks)}
-<section class="section" data-theme="light" aria-labelledby="how-title">
+<section class="section" data-theme="dark" aria-labelledby="how-title">
   <div class="container">
     {section_head("How it works", "Same four steps, whatever you need.")}
     {two_tone("Simple,", "from first chat to final files.", "h2", "section-lede", "how-title")}
@@ -1107,11 +1121,16 @@ def services_page() -> str:
 
 
 TRAITS = [
-    ("Precise", "We sweat the small stuff: spacing, sizes, the exact red.", "So your brand looks the same on a business card and a billboard."),
-    ("Systematic", "We design things that repeat well, not one-off pieces.", "So next year’s brochure is quicker and cheaper to make."),
-    ("Candid", "We tell you what we really think, including what won’t work.", "So you hear about problems before they cost you."),
-    ("Confident", "We recommend one clear direction, and explain why.", "So you don’t have to pick from ten options."),
-    ("Contemporary", "We design for how people see things today, without chasing trends.", "So your brand still looks right in five years."),
+    ("Precise", "We sweat the small stuff: spacing, sizes, the exact red.", "So your brand looks the same on a business card and a billboard.",
+     "We sweat the small stuff, so your brand looks right everywhere."),
+    ("Systematic", "We design things that repeat well, not one-off pieces.", "So next year’s brochure is quicker and cheaper to make.",
+     "Designs that repeat well, so next year’s work is quicker."),
+    ("Candid", "We tell you what we really think, including what won’t work.", "So you hear about problems before they cost you.",
+     "We tell you what won’t work, before it costs you."),
+    ("Confident", "We recommend one clear direction, and explain why.", "So you don’t have to pick from ten options.",
+     "One clear direction, with reasons. Not ten options."),
+    ("Contemporary", "We design for how people see things today, without chasing trends.", "So your brand still looks right in five years.",
+     "Made for today, still right in five years."),
 ]
 PRINCIPLES = [
     ("Show the structure.", "A clear layout makes things easier to read and trust."),
@@ -1122,23 +1141,27 @@ PRINCIPLES = [
     ("Easy to read, always.", "Readability comes first, before anything decorative."),
 ]
 APPROACH = [
-    ("Listen first", "We start by understanding your business, your customers and what you’re worried about. Then we write the problem down in one sentence and agree it with you."),
-    ("Find what matters most", "Budget, deadline, who will use it. We find the one thing that matters most and design for it."),
-    ("Set simple rules", "We turn the direction into rules for logo, colour, fonts and layout, so every later piece has something to follow."),
-    ("Test it for real", "We check the design on the real things: the uniform, the van, the tender document, the phone screen. If something doesn’t work, we fix the rule, not just the one piece."),
+    ("Listen first", "We start by understanding your business, your customers and what you’re worried about. Then we write the problem down in one sentence and agree it with you.",
+     "We learn your business, then agree the problem in one sentence."),
+    ("Find what matters most", "Budget, deadline, who will use it. We find the one thing that matters most and design for it.",
+     "We find the one thing that matters most, and design for it."),
+    ("Set simple rules", "We turn the direction into rules for logo, colour, fonts and layout, so every later piece has something to follow.",
+     "We turn the direction into rules every later piece can follow."),
+    ("Test it for real", "We check the design on the real things: the uniform, the van, the tender document, the phone screen. If something doesn’t work, we fix the rule, not just the one piece.",
+     "We test on the real things, and fix the rule, not just the piece."),
 ]
 
 
 def studio_page() -> str:
     traits = "".join(
         f'<li class="trait reveal"><span class="label">{i:02d}</span><h3 class="h3">{e(t)}</h3>'
-        f'<p>{e(d)}</p><p class="trait__means">{e(m)}</p></li>' for i, (t, d, m) in enumerate(TRAITS, 1))
+        f'<p>{fit(d, s)}</p><p class="trait__means m-hide">{e(m)}</p></li>' for i, (t, d, m, s) in enumerate(TRAITS, 1))
     principles = "".join(
         f'<li class="principle"><span class="label">{i:02d}</span><h3 class="h3">{e(t)}</h3><p>{e(d)}</p></li>'
         for i, (t, d) in enumerate(PRINCIPLES, 1))
     approach = "".join(
-        f'<li class="approach-row reveal"><span class="label">{i:02d}</span><h3 class="h3">{e(t)}</h3><p>{e(d)}</p></li>'
-        for i, (t, d) in enumerate(APPROACH, 1))
+        f'<li class="approach-row reveal"><span class="label">{i:02d}</span><h3 class="h3">{e(t)}</h3><p>{fit(d, s)}</p></li>'
+        for i, (t, d, s) in enumerate(APPROACH, 1))
     P = PROJECT_BY_SLUG
     strip = "".join(
         f'<div class="{cols}">{shot(dict(ref, caption=P[s]["title"]), "", "(min-width: 1024px) 33vw, 50vw", ratio=ratio, pos=pos)}</div>'
@@ -1148,8 +1171,9 @@ def studio_page() -> str:
             ("ancora-prima", P["ancora-prima"]["gallery"][0], "3x4", "d-col-4 t-col-4 m-col-2", ""),
         ])
     body = f"""{page_intro("About", "Hello, we’re|Axelsio.",
-        "A design studio in Malaysia. We make brand identities, brand guidelines, company profiles, technical documents and app designs for manufacturers, suppliers, energy and construction firms, and tech companies.")}
-<div class="container about-strip"><div class="grid">{strip}</div></div>
+        "A design studio in Malaysia. We make brand identities, brand guidelines, company profiles, technical documents and app designs for manufacturers, suppliers, energy and construction firms, and tech companies.",
+        lead_m="A Malaysian design studio for brands, company profiles and app designs.")}
+<div class="about-strip-wrap"><div class="container about-strip"><div class="grid">{strip}</div></div></div>
 <section class="section" aria-labelledby="phil-title">
   <div class="container">
     {section_head("01 — What we believe")}
@@ -1158,12 +1182,12 @@ def studio_page() -> str:
       <div class="dna__panel d-col-6 t-col-8 reveal" data-theme="signal">
         {label("Our idea")}
         <p class="h1 dna__statement">Design,<br><span class="signal-text">engineered.</span></p>
-        <p class="dna__note">Good design isn’t luck or taste. It’s planned properly, so it looks good and keeps working long after we hand it over.</p>
+        <p class="dna__note">{fit("Good design isn’t luck or taste. It’s planned properly, so it looks good and keeps working long after we hand it over.", "Good design isn’t luck. It’s planned, so it keeps working.")}</p>
       </div>
       <div class="dna__panel dna__panel--light d-col-6 t-col-8 reveal">
         {label("Our promise")}
         <p class="h1 dna__statement">We’ll always explain why.</p>
-        <p class="dna__note">Every colour, size and word we choose has a reason, and we’ll walk you through it in plain language.</p>
+        <p class="dna__note">{fit("Every colour, size and word we choose has a reason, and we’ll walk you through it in plain language.", "Every choice has a reason, explained in plain language.")}</p>
       </div>
     </div>
   </div>
@@ -1175,7 +1199,7 @@ def studio_page() -> str:
     <ol class="traits">{traits}</ol>
   </div>
 </section>
-<section class="section section--alt" aria-labelledby="principles-title">
+<section class="section section--alt" data-theme="dark" aria-labelledby="principles-title">
   <div class="container">
     {section_head("03 — What we care about", "Six rules we design by.")}
     <h2 class="h1 section-lede reveal" id="principles-title">Six rules we design by.</h2>
@@ -1251,7 +1275,7 @@ def contact_page() -> str:
   </div>
 </form>"""
 
-    body = f"""{page_intro("Contact", "Let’s|talk", "Have an idea for a new brand, website or app? Tell us about it and let’s figure out how to make it happen. No jargon, no obligation.")}
+    body = f"""{page_intro("Contact", "Let’s|talk", "Have an idea for a new brand, website or app? Tell us about it and let’s figure out how to make it happen. No jargon, no obligation.", lead_m="Tell us your idea. No jargon, no obligation.")}
 <section class="section section--tight-top" aria-label="Enquiry">
   <div class="container grid">
     <div class="d-col-7 t-col-8">{form}</div>
@@ -1261,7 +1285,7 @@ def contact_page() -> str:
         <ol class="next-steps">
           <li><span class="label">01</span><p>We read your message and check when we can start.</p></li>
           <li><span class="label">02</span><p>We reply by email with a few questions, or suggest a short call.</p></li>
-          <li><span class="label">03</span><p>If we’re a good fit, we send a simple proposal: what we’ll make, how long it takes and what it costs.</p></li>
+          <li><span class="label">03</span><p>{fit("If we’re a good fit, we send a simple proposal: what we’ll make, how long it takes and what it costs.", "If we’re a good fit, we send a simple proposal.")}</p></li>
         </ol>
       </div>
       {direct_html}
