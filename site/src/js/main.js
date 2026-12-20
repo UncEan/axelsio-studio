@@ -93,7 +93,6 @@
     var zooms = document.querySelectorAll('[data-zoom]');
     var words = document.querySelectorAll('[data-words] .mani__w');
     var wordBox = document.querySelector('[data-words]');
-    var reel = document.querySelector('[data-reel]');
     var ticking = false;
     var progress = function (el) {
       var b = el.getBoundingClientRect(), vh = window.innerHeight;
@@ -111,11 +110,6 @@
         d.style.transform = 'translateY(' + (off * Number(d.dataset.drift)).toFixed(1) + 'px)';
       });
       zooms.forEach(function (z) { z.style.transform = 'scale(' + (1.12 - progress(z.parentNode) * 0.12).toFixed(3) + ')'; });
-      if (reel && window.innerWidth >= 600) {
-        var rb = reel.getBoundingClientRect(), extra = Math.max(0, reel.scrollWidth - window.innerWidth);
-        var rp = Math.min(1, Math.max(0, 1 - (rb.top + rb.height) / (window.innerHeight + rb.height)));
-        reel.style.transform = 'translateX(' + (-rp * Math.min(extra, window.innerWidth * 0.6)).toFixed(1) + 'px)';
-      } else if (reel) { reel.style.transform = ''; }
       if (wordBox) {
         var b = wordBox.getBoundingClientRect(), vh = window.innerHeight;
         var p = Math.min(1, Math.max(0, (vh * 0.85 - b.top) / (b.height + vh * 0.35)));

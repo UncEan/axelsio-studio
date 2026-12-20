@@ -42,6 +42,7 @@ BASE_PATH = "/" + os.environ.get("BASE_PATH", "").strip("/") if os.environ.get("
 SERVICES = load("content/services.json")["items"]
 PROJECTS = load("content/projects.json")["items"]
 AREAS = load("content/projects.json")["areas"]
+ARTICLES = sorted(load("content/articles.json")["items"], key=lambda a: a["date"], reverse=True)
 SERVICE_BY_SLUG = {s["slug"]: s for s in SERVICES}
 
 e = html.escape  # escape helper for all content strings
@@ -247,26 +248,15 @@ def header(path: str) -> str:
         for s in ["wira-sakti", "ancora-prima", "sankyu-tech", "renu-tenaga"])
     email = SITE["contact"]["email"]
     mail = f'<a class="link-plain" href="mailto:{e(email)}">{e(email)}</a>' if email else ""
-    top = []
-    for n in SITE["nav"]:
-        if n["href"] == "/contact/":
-            continue
-        cur = ' aria-current="page"' if path.startswith(n["href"]) else ""
-        count = f'<sup class="topnav__count">{len(PROJECTS)}</sup>' if n["href"] == "/work/" else ""
-        top.append(f'<li><a class="topnav__link" href="{n["href"]}"{cur}><span class="topnav__text"><span class="topnav__roll">{e(n["label"])}</span></span>{count}</a></li>')
-    topnav = "".join(top)
     return f"""
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" data-theme="light">
+<header class="site-header" data-theme="dark">
   <div class="site-header__inner">
     <a class="site-header__logo" href="/" aria-label="Axelsio Studio — home">
-      <img src="/assets/brand/logo-horizontal-ink.svg" width="141" height="20" alt="">
+      <img src="/assets/brand/logo-horizontal-reversed.svg" width="141" height="20" alt="">
     </a>
-    <nav class="topnav" aria-label="Main">
-      <ul class="topnav__list">{topnav}</ul>
-    </nav>
     <div class="site-header__actions">
-      {button("Let’s talk", "/contact/", "primary", "sm", True, "site-header__cta")}
+      {button("Let’s talk", "/contact/", "inverse", "sm", True, "site-header__cta")}
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
         <span class="nav-toggle__open">{ICON_MENU}<span class="visually-hidden">Open menu</span></span>
         <span class="nav-toggle__close">{ICON_CLOSE}<span class="visually-hidden">Close menu</span></span>
@@ -276,7 +266,7 @@ def header(path: str) -> str:
   <div class="menu" id="mobile-nav" hidden>
     <div class="menu__inner">
       <ul class="menu__shots" aria-hidden="true">{shots}</ul>
-      <nav class="menu__nav" aria-label="Menu">
+      <nav class="menu__nav" aria-label="Main">
         <ul class="menu__list">{''.join(links)}</ul>
         <div class="menu__foot">
           {label("Have an idea?")}
@@ -309,27 +299,26 @@ def footer() -> str:
     year = _dt.date.today().year
     return f"""
 <footer class="site-footer">
-  <section class="fcta" data-theme="signal" aria-labelledby="fcta-title">
-    <a class="fcta__link" href="/contact/">
-      <span class="container fcta__inner">
-        <span class="label fcta__label">Have an idea?</span>
-        <span class="fcta__title" id="fcta-title"><span class="tt__bold">Let’s make something</span> <span class="tt__thin">good together.</span></span>
-        <span class="fcta__foot">
-          <span class="fcta__lead">Tell us a little about your brand, website or app. We’ll reply by email.</span>
-          <span class="fcta__btn">Start a conversation {arrow()}</span>
-        </span>
-      </span>
-    </a>
-  </section>
-  <div class="footer-panel" data-theme="light">
+  <div class="footer-panel notch" data-theme="dark">
+    {gridlines()}
     <div class="container footer-panel__inner">
+      <div class="grid footer-panel__top">
+        <div class="d-col-7 t-col-5">
+          {label("Let’s talk")}
+          <p class="footer-panel__sign"><span class="tt__bold">Let’s make something</span> <span class="tt__thin"><span class="signal-text">good</span> together.</span></p>
+        </div>
+        <div class="d-col-4 d-start-9 t-col-3 t-start-6 footer-panel__action">
+          <p class="footer-panel__lead">Have an idea for a new brand, website or app? Tell us a little about it and we’ll reply by email.</p>
+          {button("Let’s talk", "/contact/", "inverse", "lg", True)}
+        </div>
+      </div>
       <div class="grid footer-panel__cols">
         <div class="d-col-4 t-col-8 m-col-4">{label("Pages", "footer-col__title", "h2")}<ul class="footer-panel__pages">{pages}</ul></div>
         <div class="d-col-4 d-start-6 t-col-4 m-col-4">{label("Services", "footer-col__title", "h2")}<ul class="footer-panel__list">{svc}</ul></div>
         <div class="d-col-2 d-start-11 t-col-4 m-col-4">{label("Contact", "footer-col__title", "h2")}<ul class="footer-panel__list">{''.join(contact_rows)}</ul></div>
       </div>
       <div class="site-footer__bottom">
-        <a href="/" aria-label="Axelsio Studio — home"><img src="/assets/brand/logo-horizontal-ink.svg" width="141" height="20" alt=""></a>
+        <a href="/" aria-label="Axelsio Studio — home"><img src="/assets/brand/logo-horizontal-reversed.svg" width="141" height="20" alt=""></a>
         <p>© {year} {e(SITE["legalName"])}{reg} · {e(SITE["location"])}</p>
         <p><a class="link-plain" href="/privacy/">Privacy policy</a></p>
       </div>
@@ -338,43 +327,21 @@ def footer() -> str:
 </footer>"""
 
 
-# The default link-preview card for every page (1200 × 630, the size WhatsApp, LinkedIn, Facebook and X expect).
-HOME_DESCRIPTION = ("Axelsio Studio is a design studio in Malaysia that designs brands, websites and digital products "
-                    "that help businesses move forward.")
-OG_COVER = {"path": "/og/axelsio-og-cover.png", "width": 1200, "height": 630, "type": "image/png",
-            "alt": "Axelsio Studio. Good ideas deserve good design. Brands, websites and digital products."}
-
-
-def page(path: str, title: str, description: str, body: str, *, og_type: str = "website", jsonld: dict | None = None, noindex: bool = False, og_image: str = "", og_alt: str = "") -> str:
+def page(path: str, title: str, description: str, body: str, *, og_type: str = "website", jsonld: dict | None = None, noindex: bool = False, og_image: str = "") -> str:
     full_title = title if title.startswith(SITE["name"]) else f"{title} — {SITE['name']}"
     base = SITE["url"].rstrip("/")
     url = base + path
     ink = TOKENS["global"]["color"]["ink"]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
-    # Link previews: a page's own image only when it is landscape enough for the wide card; otherwise the brand cover.
-    m = IMAGES.get(og_image) if og_image else None
-    if m and m["width"] / m["height"] >= 1.3:
-        og_src, og_w, og_h, og_mime = f"{base}/assets/work/{og_image}-1600.jpg", m["width"], m["height"], "image/jpeg"
+    if og_image:
+        m = IMAGES[og_image]
+        og = (f'<meta property="og:image" content="{base}/assets/work/{og_image}-1600.jpg">'
+              f'<meta property="og:image:width" content="{m["width"]}"><meta property="og:image:height" content="{m["height"]}">')
     else:
-        og_src, og_w, og_h, og_mime, og_alt = f"{base}{OG_COVER['path']}", OG_COVER["width"], OG_COVER["height"], OG_COVER["type"], OG_COVER["alt"]
-    og_alt = og_alt or f"{title} — {SITE['name']}"
-    # Until the brand cover file is added, pages that rely on it share without an image instead of a broken one.
-    has_img = og_src.startswith(f"{base}/assets/") or (SRC / "static" / OG_COVER["path"].lstrip("/")).is_file()
-    og = "" if not has_img else "\n".join([
-        f'<meta property="og:image" content="{e(og_src)}">',
-        f'<meta property="og:image:secure_url" content="{e(og_src)}">',
-        f'<meta property="og:image:type" content="{og_mime}">',
-        f'<meta property="og:image:width" content="{og_w}">',
-        f'<meta property="og:image:height" content="{og_h}">',
-        f'<meta property="og:image:alt" content="{e(og_alt)}">',
-    ])
-    twitter = "\n".join([
-        f'<meta name="twitter:card" content="{"summary_large_image" if has_img else "summary"}">',
-        f'<meta name="twitter:title" content="{e(full_title)}">',
-        f'<meta name="twitter:description" content="{e(description)}">',
-    ] + ([f'<meta name="twitter:image" content="{e(og_src)}">',
-          f'<meta name="twitter:image:alt" content="{e(og_alt)}">'] if has_img else []))
+        og = (f'<meta property="og:image" content="{base}/assets/brand/og-image.png">'
+              '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+              '<meta property="og:image:alt" content="Axelsio — Design, engineered.">')
     v = ASSET_VERSION
     return f"""<!doctype html>
 <html lang="en-MY">
@@ -393,7 +360,7 @@ def page(path: str, title: str, description: str, body: str, *, og_type: str = "
 <meta property="og:url" content="{e(url)}">
 {og}
 <meta property="og:locale" content="en_MY">
-{twitter}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -423,7 +390,7 @@ def page_intro(ident: str, h1: str, lead: str, extra: str = "") -> str:
     """Dark page head: label, two-tone title ("Line one|line two"), short lead on the right."""
     l1, _, l2 = h1.partition("|")
     return f"""
-<section class="page-head" data-theme="light">
+<section class="page-head" data-theme="dark">
   {gridlines()}
   <div class="container page-head__inner">
     {label(ident)}
@@ -535,7 +502,7 @@ def projects_for(slug: str) -> list[dict]:
 def two_tone(line1: str, line2: str = "", tag: str = "h2", cls: str = "", id_: str = "") -> str:
     """Big two-line title: heavy first line, light second line in the signal colour (one per view)."""
     i = f' id="{id_}"' if id_ else ""
-    second = f'<span class="tt__thin signal-text"><span class="tt__mark">{e(line2)}</span></span>' if line2 else ""
+    second = f'<span class="tt__thin signal-text">{e(line2)}</span>' if line2 else ""
     return f'<{tag} class="tt {cls}"{i}><span class="tt__bold">{e(line1)}</span>{second}</{tag}>'
 
 
@@ -585,125 +552,145 @@ SERVICE_ART = {"brand-identity": ("wira-sakti", 0), "brand-guidelines": ("renu-t
                "print-documents": ("sankyu-tech", None), "digital": ("cinema-booking", None)}
 
 
-def reel_item(p: dict, eager: bool = False) -> str:
-    """Hero reel: one project at a fixed height, at its own width, with its name underneath."""
-    return (f'<li class="reel__item"><a class="reel__link" href="/work/{p["slug"]}/">'
-            f'<span class="reel__media">{img(p["cover"], "(min-width: 1024px) 30vw, 70vw", eager)}</span>'
-            f'<span class="reel__cap"><span class="reel__name">{e(p["title"])}</span>'
-            f'<span class="label">{e(p["type"].split(" · ")[0])}</span></span></a></li>')
-
-
-def work_card(p: dict, n: int) -> str:
-    """Selected work: every preview at the same 4:3 frame, filled edge to edge; number, name and kind of work below."""
-    concept = '<span class="pill">Concept</span>' if p.get("concept") else ""
-    return f"""
-<li class="wcard reveal">
-  <a class="wcard__link" href="/work/{p['slug']}/">
-    <span class="wcard__media{' wcard__media--portrait' if is_portrait(p['cover']) else ''}">{img(p['cover'], "(min-width: 600px) 50vw, 100vw")}
-      <span class="wcard__go" aria-hidden="true">View project {arrow()}</span></span>
-    <span class="wcard__foot">
-      <span class="label wcard__no">{n:02d}</span>
-      <span class="wcard__body"><span class="wcard__name">{e(p['title'])}{concept}</span>
-      <span class="wcard__type">{e(p['type'])}</span></span>
-      <span class="wcard__arrow" aria-hidden="true">{arrow()}</span>
-    </span>
-  </a>
-</li>"""
-
-
-def service_row(s: dict) -> str:
-    slug, gi = SERVICE_ART[s["slug"]]
-    p = PROJECT_BY_SLUG[slug]
-    ref = p["cover"] if gi is None else p["gallery"][gi]
-    return f"""
-<li class="srow reveal">
-  <a class="srow__link" href="/services/#{s['slug']}">
-    <span class="label srow__no">{e(s['number'])}</span>
-    <span class="srow__title">{e(s['title'])}</span>
-    <span class="srow__text">{e(s['summary'])}</span>
-    <span class="srow__media" aria-hidden="true">{img(dict(ref, alt=""), "(min-width: 1024px) 22vw, 30vw")}</span>
-    <span class="srow__arrow" aria-hidden="true">{arrow()}</span>
-  </a>
-</li>"""
-
-
 def home() -> str:
     P = PROJECT_BY_SLUG
+    ws = P["wira-sakti"]
+    before = next(g for g in ws["gallery"] if g["key"].endswith("before"))
+    marquee_a = " · ".join(["Brand identity", "Brand guidelines", "Company profiles", "Websites", "App design"]) + " · "
+    marquee_b = " · ".join(["Logos", "Print", "Event booths", "Digital ads", "Technical documents"]) + " · "
     manifesto = ("We help Malaysian businesses look as good as they really are. Logos, guidelines, company profiles, "
                  "websites and apps, designed with care and built to last.")
-    mani = " ".join(f'<span class="mani__w">{e(w)}</span>' for w in manifesto.split(" "))
-    reel = [P[s] for s in ["wira-sakti", "renu-tenaga", "ancora-prima", "sankyu-tech", "surau-ilham", "binaco", "cinema-booking", "kleptocrap"]]
-    reel_html = "".join(reel_item(p, i < 3) for i, p in enumerate(reel))
-    show = [P[s] for s in ["wira-sakti", "ancora-prima", "renu-tenaga", "sankyu-tech", "surau-ilham", "cinema-booking"]]
-    cards = "".join(work_card(p, i) for i, p in enumerate(show, 1))
-    rows = "".join(service_row(s) for s in SERVICES)
-    total = len(PROJECTS)
+    words = manifesto.split(" ")
+    lit = {"good", "really", "are."}
+    mani = " ".join(
+        f'<span class="mani__w{" signal-text" if w == "good" else ""}">{e(w)}</span>' for w in words)
+
+    wall_items = [
+        ("img", P["sankyu-tech"]["cover"], "Sankyu Tech · Event booth", "/work/sankyu-tech/", 2, 4, False, 0.06),
+        ("quote", "Four decades of capacity, and no document that proved it.", "Ancora Prima · the brief", 8, 4, False),
+        ("img", ws["gallery"][2], "Wira Sakti · In the field", "/work/wira-sakti/", 8, 3, True, -0.08),
+        ("img", P["renu-tenaga"]["gallery"][0], "Renu Tenaga · R + leaf", "/work/renu-tenaga/", 1, 5, False, 0.04),
+        ("img", P["sankyu-tech"]["gallery"][1], "Sankyu Tech · Desk calendar", "/work/sankyu-tech/", 7, 4, True, -0.05),
+        ("img", ws["gallery"][1], "Wira Sakti · Logo system", "/work/wira-sakti/", 3, 4, False, 0.07),
+        ("quote", "Green energy brands all look the same. Renu Tenaga didn’t want to.", "Renu Tenaga · the brief", 9, 4, True),
+        ("img", P["binaco"]["gallery"][4], "Binaco · Photography", "/work/binaco/", 1, 4, False, -0.04),
+        ("img", P["ancora-prima"]["gallery"][2], "Ancora Prima · Our expertise", "/work/ancora-prima/", 6, 3, True, 0.06),
+        ("img", P["combover"]["gallery"][2], "The Combover · Brand concept", "/work/combover/", 9, 4, False, -0.06),
+        ("quote", "Twenty years of experience, and no mark to carry it.", "Wira Sakti · the brief", 4, 6, False),
+    ]
+
+    show = [P[s] for s in ["wira-sakti", "ancora-prima", "sankyu-tech", "renu-tenaga", "surau-ilham", "cinema-booking"]]
+    cards = "".join(f'<li class="cards__item">{card(p)}</li>' for p in show)
 
     body = f"""
-<section class="lhero" data-theme="light" aria-labelledby="hero-title">
-  <div class="container lhero__inner">
-    <div class="lhero__labels">
+<section class="xhero" data-theme="dark" aria-labelledby="hero-title">
+  {gridlines()}
+  <div class="container xhero__inner">
+    <div class="xhero__labels">
       {label("Axelsio Studio · Design studio in Malaysia")}
       {label("Brands · Websites · Digital products")}
     </div>
-    <h1 class="lhero__title" id="hero-title">
-      <span class="lhero__line">Good ideas</span>
-      <span class="lhero__line">deserve <mark class="hl">good design.</mark></span>
-    </h1>
-    <div class="lhero__foot">
-      <p class="lead lhero__lead">We design brands, websites and digital products that help businesses move forward.</p>
+    <div class="xhero__stage">
+      <div class="lens" data-lens>
+        {img(ws["cover"], "(min-width: 1024px) 34vw, (min-width: 600px) 60vw, 100vw", eager=True)}
+        <div class="lens__top" aria-hidden="true">{img(dict(before, alt=""), "(min-width: 1024px) 34vw, (min-width: 600px) 60vw, 100vw", eager=True)}</div>
+      </div>
+      <button class="xhero__compare" type="button" aria-pressed="false" data-lens-toggle>
+        <span class="label">Show the old profile</span>
+      </button>
+    </div>
+    <h1 class="xhero__title" id="hero-title"><span class="tt__bold">Good ideas deserve</span> <span class="tt__thin signal-text">good design.</span></h1>
+    <div class="xhero__foot">
+      <p class="lead">We design brands, websites and digital products that help businesses move forward.</p>
       <div class="btn-row">
-        {button("See our work", "/work/", "primary", "lg", True)}
+        {button("See what we do", "/work/", "inverse", "lg", True)}
         {button("Let’s talk", "/contact/", "secondary", "lg")}
       </div>
     </div>
-  </div>
-  <div class="reel" aria-label="Recent projects">
-    <ul class="reel__track" data-reel>{reel_html}</ul>
+    <a class="xhero__card" href="/work/wira-sakti/">
+        {label("Latest project")}
+        <span class="xhero__card-title">Wira Sakti Enterprise {arrow()}</span>
+        <span class="xhero__card-text">New brand and Company Profile 2026. See the old profile under the new one.</span>
+      </a>
   </div>
 </section>
 
-<section class="mani mani--light" data-theme="light" aria-labelledby="mani-title">
+<section class="marquee" data-theme="dark" aria-labelledby="marquee-title">
+  <h2 class="visually-hidden" id="marquee-title">What we do: {e(marquee_a + marquee_b)}</h2>
+  <div class="marquee__stage" aria-hidden="true">
+    <div class="marquee__row marquee__row--a" data-marquee="-1"><span>{e(marquee_a * 3)}</span></div>
+    <div class="marquee__card">{img(P["renu-tenaga"]["cover"], "40vw")}</div>
+    <div class="marquee__row marquee__row--b" data-marquee="1"><span>{e(marquee_b * 3)}</span></div>
+  </div>
+</section>
+
+<section class="mani" data-theme="dark" aria-labelledby="mani-title">
   <div class="container">
     {label("Who we are", "mani__label")}
     <h2 class="visually-hidden" id="mani-title">Who we are</h2>
     <p class="mani__text" data-words>{mani}</p>
-    <p class="mani__more">{button("About the studio", "/studio/", "tertiary", "md", True)}</p>
   </div>
 </section>
 
-<section class="srv" data-theme="light" aria-labelledby="srv-title">
+<section class="wall-section" data-theme="light" aria-labelledby="wall-title">
+  <h2 class="visually-hidden" id="wall-title">A look at our work</h2>
+  {wall(wall_items)}
+</section>
+
+<section class="services-strip" data-theme="light" aria-labelledby="paths-title">
   <div class="container">
-    <div class="sec-head">
-      <h2 class="sec-head__title" id="srv-title"><span class="tt__bold">What we</span> <span class="tt__thin">do</span></h2>
-      <span class="label sec-head__count">({len(SERVICES):02d})</span>
-      {button("All services", "/services/", "tertiary", "md", True, "sec-head__link")}
+    <div class="services-strip__head">
+      <h2 class="label" id="paths-title">What we can help with</h2>
+      {button("All services", "/services/", "tertiary", "md", True)}
     </div>
-    <ul class="srow-list">{rows}</ul>
+    <div class="grid services-strip__grid">
+      {svc_card("Brand", "& print", "Logos, brand guidelines, company profiles and marketing material that make your business look as good as it is.",
+                "/services/#brand-identity", "Brand and print services", ws["gallery"][1], "Wira Sakti · Logo system", "center 14%")}
+      {svc_card("Web", "& digital", "Websites, app screens and digital ads that are clear, quick to use and look like your brand.",
+                "/services/#digital", "Web and digital services", P["cinema-booking"]["cover"], "Cinema booking · App concept", "center")}
+    </div>
   </div>
 </section>
 
-<section class="wsel" data-theme="light" id="work" aria-labelledby="work-title">
+<section class="showcase" data-theme="light" id="work" aria-labelledby="work-title">
   <div class="container">
-    <div class="sec-head">
-      <h2 class="sec-head__title" id="work-title"><span class="tt__bold">Selected</span> <span class="tt__thin">work</span></h2>
-      <span class="label sec-head__count">({len(show):02d}/{total:02d})</span>
-      {button("All work", "/work/", "tertiary", "md", True, "sec-head__link")}
+    <div class="grid showcase__head">
+      <div class="d-col-7 t-col-8">{two_tone("Selected", "work", "h2", "", "work-title")}</div>
+      <p class="d-col-4 d-start-9 t-col-6 showcase__text">Logos, guidelines, company profiles and marketing material for real businesses, plus a few concepts of our own.</p>
     </div>
-    <p class="wsel__text">Logos, guidelines, company profiles and marketing material for real businesses, plus a few concepts of our own.</p>
-    <ul class="wgrid">{cards}</ul>
-    <div class="wsel__more">{button(f"See all {total} projects", "/work/", "primary", "lg", True)}</div>
+    <ul class="cards">{cards}</ul>
+    <div class="showcase__more">
+      <p class="showcase__more-text">See every project and the story behind it</p>
+      {button("View all work", "/work/", "primary", "lg", True)}
+    </div>
   </div>
 </section>
 
 <section class="clients" data-theme="light" aria-labelledby="clients-title">
   <div class="container">
-    <div class="sec-head">
-      <h2 class="sec-head__title" id="clients-title"><span class="tt__bold">Clients</span> <span class="tt__thin">we’ve worked with</span></h2>
-      <button class="btn btn--secondary btn--sm logo-marquee__toggle sec-head__link" type="button" aria-pressed="false" data-marquee-toggle>Pause motion</button>
+    <div class="grid clients__head">
+      <div class="d-col-6 t-col-8">{two_tone("Clients", "we’ve worked with", "h2", "", "clients-title")}</div>
+      <div class="d-col-4 d-start-9 t-col-6 clients__aside">
+        <p class="clients__text">Uniform makers, a construction firm, a renewable-energy company, a neighbourhood surau and more.</p>
+        <button class="btn btn--secondary btn--sm logo-marquee__toggle" type="button" aria-pressed="false" data-marquee-toggle>Pause motion</button>
+      </div>
     </div>
   </div>
   {logo_marquee()}
+</section>
+
+<section class="feature" data-theme="signal" aria-labelledby="feature-title">
+  <div class="container">
+    <div class="grid feature__grid">
+      <div class="d-col-6 t-col-8 feature__copy">
+        {label("Work with us")}
+        {two_tone("Have an idea?", "Let’s make it happen.", "h2", "feature__title", "feature-title")}
+        <p class="lead">Tell us about your business and what you need. We’ll ask plenty of questions, agree a clear plan and price, and design it with you.</p>
+        {button("Tell us about it", "/contact/", "primary", "lg", True)}
+      </div>
+      <div class="d-col-5 d-start-8 t-col-8 feature__steps">{process_steps(PROCESS, "h3", compact=True)}</div>
+    </div>
+  </div>
 </section>
 """
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": SITE["name"],
@@ -712,7 +699,8 @@ def home() -> str:
           "areaServed": "MY"}
     if SITE["contact"]["email"]:
         ld["email"] = SITE["contact"]["email"]
-    return page("/", f"{SITE['name']} — Brands, websites and digital products", HOME_DESCRIPTION, body, jsonld=ld)
+    return page("/", f"{SITE['name']} — Brands, websites and digital products", SITE["description"], body, jsonld=ld,
+                og_image="wira-sakti/cover")
 
 
 def work_row(p: dict, eager: bool = False) -> str:
@@ -772,7 +760,8 @@ def work_index() -> str:
   <div class="container"><ul class="area-nav__list">{nav}</ul></div>
 </nav>
 {"".join(groups)}"""
-    return page("/work/", "Work", "Brand identities, brand guidelines, company profiles, print and app designs by Axelsio Studio.", body)
+    return page("/work/", "Work", "Brand identities, brand guidelines, company profiles, print and app designs by Axelsio Studio.", body,
+                og_image="sankyu-tech/booth")
 
 
 def gallery(items: list[dict], start: int, slug_no: str) -> str:
@@ -991,7 +980,7 @@ def case_study(p: dict, nxt: dict) -> str:
     area = next((a for a in AREAS if a["id"] == p.get("area")), None)
     back = f'/work/#{area["id"]}' if area else "/work/"
     body = f"""
-<section class="case-head" data-theme="light">
+<section class="case-head" data-theme="dark">
   {gridlines()}
   <div class="container case-head__inner">
     <a class="link-tertiary back-link" href="{back}"><span aria-hidden="true">←</span> {e(area["title"]) if area else "All work"}</a>
@@ -1050,8 +1039,7 @@ def case_study(p: dict, nxt: dict) -> str:
   </a>
 </section>"""
     desc = f"{p['title']}: {p['headline']}"
-    return page(f"/work/{p['slug']}/", f"{p['title']} — {p['type']}", desc, body, og_type="article", og_image=p["cover"]["key"],
-                og_alt=p["cover"]["alt"])
+    return page(f"/work/{p['slug']}/", f"{p['title']} — {p['type']}", desc, body, og_type="article", og_image=p["cover"]["key"])
 
 
 def services_page() -> str:
@@ -1155,7 +1143,7 @@ def studio_page() -> str:
     {section_head("01 — What we believe")}
     <h2 class="visually-hidden" id="phil-title">What we believe</h2>
     <div class="grid dna">
-      <div class="dna__panel d-col-6 t-col-8 reveal" data-theme="signal">
+      <div class="dna__panel d-col-6 t-col-8 reveal" data-theme="dark">
         {label("Our idea")}
         <p class="h1 dna__statement">Design,<br><span class="signal-text">engineered.</span></p>
         <p class="dna__note">Good design isn’t luck or taste. It’s planned properly, so it looks good and keeps working long after we hand it over.</p>
@@ -1201,7 +1189,106 @@ def studio_page() -> str:
   </div>
 </section>
 {cta_panel()}"""
-    return page("/studio/", "About", "About Axelsio Studio, a design studio in Malaysia: what we believe, what it’s like to work with us, and who we’ve worked with.", body)
+    return page("/studio/", "About", "About Axelsio Studio, a design studio in Malaysia: what we believe, what it’s like to work with us, and who we’ve worked with.", body,
+                og_image="renu-tenaga/mark")
+
+
+def article_meta(a: dict) -> str:
+    return (f'<span class="label">{e(a["category"])}</span><span class="label">'
+            f'<time datetime="{a["date"]}">{fmt_date(a["date"])}</time></span>'
+            f'<span class="label">{a["readingTime"]} min read</span>'
+            + ('<span class="label tag-sample">Sample</span>' if a.get("sample") else ""))
+
+
+def insights_page() -> str:
+    if not ARTICLES:
+        listing = """
+<section class="section section--tight-top"><div class="container">
+  <div class="empty-state empty-state--page"><p class="h3">No articles yet.</p>
+  <p>The first notes on design systems and process are being written.</p>
+  <a class="btn btn--secondary btn--md" href="/contact/"><span>Get in touch</span></a></div>
+</div></section>"""
+    else:
+        feat = next((a for a in ARTICLES if a.get("featured")), ARTICLES[0])
+        rest = [a for a in ARTICLES if a is not feat]
+        rows = "".join(f"""
+<li class="article-row reveal">
+  <span class="label article-row__date"><time datetime="{a['date']}">{fmt_date(a['date'])}</time></span>
+  <span class="label article-row__cat">{e(a['category'])}{' · Sample' if a.get('sample') else ''}</span>
+  <h3 class="h4 article-row__title"><a class="stretched" href="/insights/{a['slug']}/">{e(a['title'])}</a></h3>
+  <span class="label article-row__time">{a['readingTime']} min {arrow()}</span>
+</li>""" for a in rest)
+        listing = f"""
+<section class="section section--tight-top" aria-labelledby="featured-title">
+  <div class="container">
+    {section_head("Featured")}
+    <article class="grid featured">
+      <div class="d-col-7 t-col-8 featured__media">{ph_media("a", "16x10", "I01")}</div>
+      <div class="d-col-5 t-col-8 featured__body">
+        <div class="meta-row">{article_meta(feat)}</div>
+        <h2 class="h2" id="featured-title"><a class="stretched" href="/insights/{feat['slug']}/">{e(feat['title'])}</a></h2>
+        <p class="lead">{e(feat['excerpt'])}</p>
+        <span class="link-tertiary" aria-hidden="true">Read article {arrow()}</span>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="section section--tight-top" aria-labelledby="all-title">
+  <div class="container">
+    {section_head("All articles", f"{len(ARTICLES):02d} published")}
+    <h2 class="visually-hidden" id="all-title">All articles</h2>
+    <ul class="article-list">{rows}</ul>
+  </div>
+</section>"""
+    sample = any(a.get("sample") for a in ARTICLES)
+    body = page_intro("Insights", "Insights", "Short notes from the studio on design, brands and the thinking behind our work.",
+                      notice("The articles below are samples written to show the template. Replace or delete them in content/articles.json.") if sample else "") + listing + cta_panel()
+    return page("/insights/", "Insights", "Notes on design systems, process and the decisions behind the work, from Axelsio Studio.", body)
+
+
+def article_page(a: dict, nxt: dict | None) -> str:
+    parts = []
+    for para in a["body"]:
+        if para.startswith("## "):
+            parts.append(f'<h2 class="h3">{e(para[3:])}</h2>')
+        else:
+            parts.append(f"<p>{e(para)}</p>")
+    nxt_html = ""
+    if nxt:
+        nxt_html = f"""
+<nav class="next-project" aria-label="Next article">
+  <div class="container">
+    <a class="next-project__link" href="/insights/{nxt['slug']}/">
+      {label("Next article")}
+      <span class="h2 next-project__title">{e(nxt['title'])} {arrow()}</span>
+      <span class="mono next-project__meta">{e(nxt['category'])} · {nxt['readingTime']} min read</span>
+    </a>
+  </div>
+</nav>"""
+    body = f"""
+<article>
+  <header class="page-intro article-head">
+    <div class="container">
+      <a class="link-tertiary back-link" href="/insights/"><span aria-hidden="true">←</span> All insights</a>
+      <div class="section-head"><div class="meta-row">{article_meta(a)}</div></div>
+      <div class="grid">
+        <h1 class="h1 d-col-9 t-col-8">{e(a['title'])}</h1>
+        <p class="lead d-col-7 t-col-7 article-head__lead">{e(a['excerpt'])}</p>
+      </div>
+      {notice("Sample article written to demonstrate the template. Replace or delete before launch.") if a.get("sample") else ""}
+    </div>
+  </header>
+  <div class="container">
+    <div class="grid">
+      <div class="prose d-col-7 d-start-3 t-col-7">{''.join(parts)}</div>
+    </div>
+  </div>
+</article>
+{nxt_html}
+{cta_panel()}"""
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": a["date"],
+          "publisher": {"@type": "Organization", "name": SITE["name"]}, "description": a["excerpt"]}
+    return page(f"/insights/{a['slug']}/", a["title"], a["excerpt"], body, og_type="article", jsonld=ld, noindex=bool(a.get("sample")))
 
 
 def contact_page() -> str:
@@ -1294,12 +1381,12 @@ def privacy_page() -> str:
 
 def not_found_page() -> str:
     body = f"""
-<section class="hero hero--short" data-theme="light" aria-labelledby="nf-title">
+<section class="hero hero--short" data-theme="dark" aria-labelledby="nf-title">
   {gridlines()}
   <div class="container hero__inner">
     <div class="hero__top">{label("Error 404")}{label("Page not found", "hero__top-right")}</div>
     <div class="grid hero__main">
-      <h1 class="display display--hero d-col-8 t-col-8" id="nf-title">Nothing <span class="signal-text"><span class="tt__mark">here.</span></span></h1>
+      <h1 class="display display--hero d-col-8 t-col-8" id="nf-title">Nothing <span class="signal-text">here.</span></h1>
       <div class="hero__side d-col-4 t-col-6">
         <p class="lead">This page doesn’t exist or has moved. Check the address, or go back to the homepage.</p>
         <div class="btn-row">{button("Go to homepage", "/", "inverse", "lg", True)}{button("See our work", "/work/", "secondary", "lg")}</div>
@@ -1351,6 +1438,7 @@ def build() -> None:
         "work/index.html": work_index(),
         "services/index.html": services_page(),
         "studio/index.html": studio_page(),
+        "insights/index.html": insights_page(),
         "contact/index.html": contact_page(),
         "privacy/index.html": privacy_page(),
         "404.html": not_found_page(),
@@ -1359,12 +1447,16 @@ def build() -> None:
         pages[f"work/{p['slug']}/index.html"] = case_study(p, PROJECTS[(i + 1) % len(PROJECTS)])
     pages["work/celoreng-digital/index.html"] = moved_page(
         "/work/celoreng-digital/", "Celoreng Digital", "/work/wira-sakti/#related-celoreng-digital", "Wira Sakti")
+    for i, a in enumerate(ARTICLES):
+        nxt = ARTICLES[(i + 1) % len(ARTICLES)] if len(ARTICLES) > 1 else None
+        pages[f"insights/{a['slug']}/index.html"] = article_page(a, nxt)
     for rel, content in pages.items():
         write(rel, content)
 
     base = SITE["url"].rstrip("/")
-    indexable = ["/", "/work/", "/services/", "/studio/", "/contact/"]
+    indexable = ["/", "/work/", "/services/", "/studio/", "/insights/", "/contact/"]
     indexable += [f"/work/{p['slug']}/" for p in PROJECTS if not p.get("placeholder")]
+    indexable += [f"/insights/{a['slug']}/" for a in ARTICLES if not a.get("sample")]
     urls = "".join(f"<url><loc>{base}{u}</loc></url>" for u in indexable)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
