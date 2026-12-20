@@ -334,14 +334,25 @@ def page(path: str, title: str, description: str, body: str, *, og_type: str = "
     ink = TOKENS["global"]["color"]["ink"]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     robots = '<meta name="robots" content="noindex">' if noindex else ""
+    # One share image per page: the project cover when a page names one, otherwise the site-wide cover.
     if og_image:
         m = IMAGES[og_image]
-        og = (f'<meta property="og:image" content="{base}/assets/work/{og_image}-1600.jpg">'
-              f'<meta property="og:image:width" content="{m["width"]}"><meta property="og:image:height" content="{m["height"]}">')
+        img_url, img_type = f"{base}/assets/work/{og_image}-1600.jpg", "image/jpeg"
+        img_w, img_h = m["width"], m["height"]
+        img_alt = f"{full_title}. Project cover by Axelsio Studio."
     else:
-        og = (f'<meta property="og:image" content="{base}/assets/brand/og-image.png">'
-              '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
-              '<meta property="og:image:alt" content="Axelsio — Design, engineered.">')
+        img_url, img_type = f"{base}/assets/brand/og-image.png", "image/png"
+        img_w, img_h = 1200, 630
+        img_alt = "Axelsio Studio. Good ideas deserve good design. Brands, websites and digital products."
+    og = (f'<meta property="og:image" content="{img_url}">'
+          f'<meta property="og:image:secure_url" content="{img_url}">'
+          f'<meta property="og:image:type" content="{img_type}">'
+          f'<meta property="og:image:width" content="{img_w}"><meta property="og:image:height" content="{img_h}">'
+          f'<meta property="og:image:alt" content="{e(img_alt)}">')
+    tw = (f'<meta name="twitter:title" content="{e(full_title)}">'
+          f'<meta name="twitter:description" content="{e(description)}">'
+          f'<meta name="twitter:image" content="{img_url}">'
+          f'<meta name="twitter:image:alt" content="{e(img_alt)}">')
     v = ASSET_VERSION
     return f"""<!doctype html>
 <html lang="en-MY">
@@ -361,6 +372,7 @@ def page(path: str, title: str, description: str, body: str, *, og_type: str = "
 {og}
 <meta property="og:locale" content="en_MY">
 <meta name="twitter:card" content="summary_large_image">
+{tw}
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
@@ -699,8 +711,7 @@ def home() -> str:
           "areaServed": "MY"}
     if SITE["contact"]["email"]:
         ld["email"] = SITE["contact"]["email"]
-    return page("/", f"{SITE['name']} — Brands, websites and digital products", SITE["description"], body, jsonld=ld,
-                og_image="wira-sakti/cover")
+    return page("/", f"{SITE['name']} — Brands, websites and digital products", SITE["description"], body, jsonld=ld)
 
 
 def work_row(p: dict, eager: bool = False) -> str:
@@ -760,8 +771,7 @@ def work_index() -> str:
   <div class="container"><ul class="area-nav__list">{nav}</ul></div>
 </nav>
 {"".join(groups)}"""
-    return page("/work/", "Work", "Brand identities, brand guidelines, company profiles, print and app designs by Axelsio Studio.", body,
-                og_image="sankyu-tech/booth")
+    return page("/work/", "Work", "Brand identities, brand guidelines, company profiles, print and app designs by Axelsio Studio.", body)
 
 
 def gallery(items: list[dict], start: int, slug_no: str) -> str:
@@ -1189,8 +1199,7 @@ def studio_page() -> str:
   </div>
 </section>
 {cta_panel()}"""
-    return page("/studio/", "About", "About Axelsio Studio, a design studio in Malaysia: what we believe, what it’s like to work with us, and who we’ve worked with.", body,
-                og_image="renu-tenaga/mark")
+    return page("/studio/", "About", "About Axelsio Studio, a design studio in Malaysia: what we believe, what it’s like to work with us, and who we’ve worked with.", body)
 
 
 def article_meta(a: dict) -> str:

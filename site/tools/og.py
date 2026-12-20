@@ -1,3 +1,5 @@
+# SUPERSEDED: this script rendered the old guideline-based cover and would overwrite the current one.
+# The live share image is now site/tools/og/cover.html, rendered to src/static/assets/brand/og-image.png.
 import pymupdf, sys, re
 sys.path.insert(0,'.')
 pdf, outdir = sys.argv[1], sys.argv[2]

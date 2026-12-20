@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Share-image source (1200 x 630). Render it to site/src/static/assets/brand/og-image.png:
+  open this file in Chrome at a 1200 x 630 viewport and screenshot the .cover element,
+  or run: google-chrome --headless --window-size=1200,630 --screenshot=og-image.png cover.html
+  Keep text inside the margins; WhatsApp crops the image in small previews.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Fonts: Archivo + IBM Plex Mono, loaded via Google Fonts link in <head> */
+  
+
+  :root {
+    --ink: #0C0D0E;
+    --paper: #F1F1EC;
+    --signal: #C6E829;
+    --muted: #A9ABA3;
+    --rule: rgba(241, 241, 236, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--ink); }
+
+  .cover {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    overflow: hidden;
+  }
+
+  /* Wordmark, top-left on the margin (min 72px wide) */
+  .wordmark {
+    position: absolute;
+    left: 64px;
+    top: 60px;
+    height: 36px;
+    width: auto;
+  }
+
+  /* Headline: display scale, 900 weight, tight tracking (F.05) */
+  .headline {
+    position: absolute;
+    left: 60px;
+    top: 168px;
+    width: 760px;
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: 96px;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: var(--paper);
+  }
+
+  /* The Notch panel: single lime signal element, 45° cut bottom-right (24px) */
+  .notch {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 320px;
+    height: 630px;
+    background: var(--signal);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+    color: var(--ink);
+  }
+
+  .notch-list {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 120px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .notch-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 0 16px;
+    border-bottom: 1px solid var(--ink);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .notch-row .n {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    width: 26px;
+    color: var(--ink);
+  }
+
+  .notch-label {
+    position: absolute;
+    left: 40px;
+    top: 44px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* Footer rule and meta line */
+  .footer {
+    position: absolute;
+    left: 64px;
+    right: 384px;
+    bottom: 44px;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <img class="wordmark" src="wordmark-paper.png" alt="Axelsio">
+
+    <h1 class="headline">Good ideas deserve good design.</h1>
+
+    <div class="notch">
+      <div class="notch-label">Services</div>
+      <div class="notch-list">
+        <div class="notch-row"><span class="n">01</span><span>Brands</span></div>
+        <div class="notch-row"><span class="n">02</span><span>Websites</span></div>
+        <div class="notch-row"><span class="n">03</span><span>Digital products</span></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Design studio, Malaysia</span>
+      <span>axelsiostudio.my</span>
+    </div>
+  </div>
+</body>
+</html>
