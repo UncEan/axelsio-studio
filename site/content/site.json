@@ -4,7 +4,7 @@
   "shortName": "Axelsio",
   "legalName": "Axelsio Studio Sdn. Bhd.",
   "registrationNo": "",
-  "url": "https://axelsio.studio",
+  "url": "https://axelsiostudio.my",
   "tagline": "Design, engineered.",
   "promise": "Every decision has a reason you can read.",
   "description": "Axelsio Studio is a design studio in Malaysia. We design brands, websites and digital products that help businesses move forward: logos, brand guidelines, company profiles, print and app screens.",
@@ -45,10 +45,6 @@
     {
       "label": "About",
       "href": "/studio/"
-    },
-    {
-      "label": "Insights",
-      "href": "/insights/"
     },
     {
       "label": "Contact",
