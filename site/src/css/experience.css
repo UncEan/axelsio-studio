@@ -543,3 +543,185 @@ body:has(main > :last-child[data-theme="dark"]) .footer-panel { border: var(--ax
 @media (min-width: 600px) { .journey__map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .journey__map { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .feature__frame { margin-inline: auto; }
+
+/* ==========================================================================
+   23 · Light studio experience (Dec 2026)
+   A light Paper base end to end; Ink type does the work; Lime appears once per view,
+   as a fill under Ink (the hero highlight, the closing call to action), never as text on Paper.
+   ========================================================================== */
+
+/* 23.1 · Header: logo, four quiet links, one button. Links roll up on hover. */
+.topnav { display: none; }
+@media (min-width: 1024px) {
+  .topnav { display: block; margin-left: auto; }
+  .topnav__list { display: flex; gap: var(--ax-space-6); }
+  .topnav__link {
+    position: relative; display: inline-flex; align-items: flex-start; gap: 2px;
+    font-family: var(--ax-font-family-mono); font-size: var(--ax-font-size-label); letter-spacing: var(--ax-font-track-label);
+    text-transform: uppercase; text-decoration: none; color: var(--ax-color-text-primary);
+  }
+  .topnav__text { display: inline-block; overflow: hidden; height: 1.4em; line-height: 1.4em; }
+  .topnav__roll { display: block; text-shadow: 0 1.4em 0 currentColor; transition: transform var(--ax-duration-standard) var(--ax-ease-snap); }
+  .topnav__link:hover .topnav__roll, .topnav__link:focus-visible .topnav__roll { transform: translateY(-1.4em); }
+  .topnav__link[aria-current="page"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--ax-color-signal-fill);
+  }
+  .topnav__count { font-size: 0.75em; color: var(--ax-color-text-secondary); }
+  .site-header__actions { margin-left: var(--ax-space-6); }
+  .nav-toggle { display: none !important; }
+}
+
+/* 23.2 · Hero: huge Ink type, one Lime highlight, then a reel of real work running off the edge */
+.lhero { position: relative; overflow: hidden; }
+.lhero__inner { padding-top: calc(var(--ax-nav-height) + var(--ax-space-6)); padding-bottom: var(--ax-space-7); }
+.lhero__labels { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ax-space-2) var(--ax-space-5);
+  padding-bottom: var(--ax-space-4); border-bottom: var(--ax-border-width-1) solid var(--ax-color-border-default); }
+.lhero__labels .label { color: var(--ax-color-text-secondary); }
+.lhero__title {
+  margin-top: var(--ax-space-8); font-weight: var(--ax-font-weight-black);
+  font-size: clamp(3rem, 10.5vw, 11rem); line-height: 0.92; letter-spacing: -0.045em;
+}
+.lhero__line { display: block; }
+.js .lhero__line { opacity: 0; transform: translateY(0.35em); animation: lhero-in var(--ax-duration-expressive) var(--ax-ease-snap) forwards; }
+.js .lhero__line:nth-child(2) { animation-delay: 120ms; }
+@keyframes lhero-in { to { opacity: 1; transform: none; } }
+.hl { position: relative; display: inline-block; padding: 0 0.08em; background: none; color: inherit; font-weight: var(--ax-font-weight-regular); z-index: 0; }
+.hl::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0.12em; bottom: 0.04em;
+  background: var(--ax-color-signal-fill); transform-origin: left center;
+}
+.js .hl::before { transform: scaleX(0); animation: hl-in var(--ax-duration-expressive) var(--ax-ease-snap) 480ms forwards; }
+@keyframes hl-in { to { transform: scaleX(1); } }
+.lhero__foot { display: flex; flex-direction: column; gap: var(--ax-space-5); margin-top: var(--ax-space-7); }
+.lhero__lead { max-width: 36ch; color: var(--ax-color-text-primary); }
+@media (min-width: 1024px) { .lhero__foot { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
+
+.reel { overflow: hidden; padding-bottom: var(--ax-section-space); }
+.reel__track { display: flex; gap: var(--ax-grid-gutter); padding-inline: var(--ax-grid-margin); width: max-content; will-change: transform; }
+.reel__item { flex: none; }
+.reel__link { display: block; text-decoration: none; color: inherit; }
+.reel__media { display: block; height: clamp(220px, 34vw, 480px); overflow: hidden; background: var(--ax-color-background-secondary); border: var(--ax-border-width-1) solid var(--ax-color-border-default); }
+.reel__media img { height: 100%; width: auto; max-width: none; transition: transform var(--ax-duration-slow) var(--ax-ease-snap); }
+.reel__link:hover .reel__media img { transform: scale(1.04); }
+.reel__cap { display: flex; justify-content: space-between; gap: var(--ax-space-4); margin-top: var(--ax-space-3); }
+.reel__name { font-weight: var(--ax-font-weight-bold); }
+.reel__cap .label { color: var(--ax-color-text-secondary); }
+@media (max-width: 599px) {
+  .reel { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--ax-grid-margin); scrollbar-width: none; }
+  .reel::-webkit-scrollbar { display: none; }
+  .reel__item { scroll-snap-align: start; }
+  .reel__media { height: 300px; }
+}
+
+/* 23.3 · Statement: words light up from grey to Ink as you read */
+.mani--light { padding-block: var(--ax-section-space); }
+.mani--light .mani__text { max-width: 20ch; margin-inline: auto; font-size: clamp(2.25rem, 5.6vw, 5.5rem); line-height: 1.02; }
+.js .mani--light .mani__w { opacity: 0.18; }
+.js .mani--light .mani__w.is-lit { opacity: 1; }
+.mani__more { margin-top: var(--ax-space-7); display: flex; justify-content: center; }
+
+/* 23.4 · Section heads: title, a count in brackets, one link */
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ax-space-3) var(--ax-space-4);
+  padding-bottom: var(--ax-space-5); border-bottom: var(--ax-border-width-1) solid var(--ax-color-border-strong); }
+.sec-head__title { font-size: var(--ax-font-size-h1); line-height: var(--ax-font-line-h1); letter-spacing: var(--ax-font-track-h1); }
+.sec-head__count { color: var(--ax-color-text-secondary); }
+.sec-head__link { margin-left: auto; }
+.srv, .wsel, .clients { padding-block: var(--ax-section-space); }
+
+/* 23.5 · Services: numbered rows. Hover fills the row with Lime and lifts a project image in. */
+.srow { border-bottom: var(--ax-border-width-1) solid var(--ax-color-border-default); }
+.srow__link {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: var(--ax-space-2) var(--ax-space-5); align-items: center;
+  padding: var(--ax-space-6) var(--ax-space-3); text-decoration: none; color: inherit; isolation: isolate;
+}
+.srow__link::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ax-color-signal-fill);
+  transform: scaleY(0); transform-origin: bottom; transition: transform var(--ax-duration-standard) var(--ax-ease-snap);
+}
+.srow__no { color: var(--ax-color-text-secondary); align-self: start; padding-top: 0.6em; }
+.srow__title { font-weight: var(--ax-font-weight-black); font-size: var(--ax-font-size-h2); line-height: var(--ax-font-line-h2); letter-spacing: var(--ax-font-track-h2);
+  transition: transform var(--ax-duration-standard) var(--ax-ease-snap); }
+.srow__text { grid-column: 2 / 3; color: var(--ax-color-text-secondary); max-width: 52ch; }
+.srow__arrow { grid-row: 1; grid-column: 3; font-size: var(--ax-font-size-h3); }
+.srow__media { display: none; }
+@media (min-width: 1024px) {
+  .srow__link { grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2fr) 3rem; padding-block: var(--ax-space-7); }
+  .srow__text { grid-column: 3; }
+  .srow__media { grid-column: 4; grid-row: 1; }
+  .srow__arrow { grid-column: 5; justify-self: end; }
+  .srow__media {
+    display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; margin-block: calc(-1 * var(--ax-space-5));
+    pointer-events: none; opacity: 0; transform: rotate(-3deg) scale(0.85);
+    transition: opacity var(--ax-duration-standard) var(--ax-ease-snap), transform var(--ax-duration-slow) var(--ax-ease-snap);
+    border: var(--ax-border-width-1) solid var(--ax-ink);
+  }
+  .srow__media img { width: 100%; height: 100%; object-fit: cover; }
+  .srow__link:hover::before, .srow__link:focus-visible::before { transform: scaleY(1); }
+  .srow__link:hover .srow__title { transform: translateX(var(--ax-space-3)); }
+  .srow__link:hover .srow__text, .srow__link:hover .srow__no { color: var(--ax-color-on-signal); }
+  .srow__link:hover .srow__media, .srow__link:focus-visible .srow__media { opacity: 1; transform: rotate(-3deg) scale(1); }
+}
+
+/* 23.6 · Selected work: one frame size for every preview, two columns, a pill that slides in on hover */
+.wsel__text { margin-top: var(--ax-space-5); max-width: 52ch; color: var(--ax-color-text-secondary); }
+.wgrid { display: grid; grid-template-columns: 1fr; gap: var(--ax-space-7) var(--ax-grid-gutter); margin-top: var(--ax-space-7); }
+@media (min-width: 600px) { .wgrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .wgrid > :nth-child(even) { margin-top: var(--ax-space-9); } .wgrid { row-gap: 0; } .wgrid > * { margin-bottom: var(--ax-space-8); } }
+.wcard__link { display: block; text-decoration: none; color: inherit; }
+.wcard__media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ax-color-background-secondary);
+  border: var(--ax-border-width-1) solid var(--ax-color-border-default); }
+.wcard__media img { width: 100%; height: 100%; object-fit: cover; object-position: left center; transition: transform var(--ax-duration-slow) var(--ax-ease-snap); }
+.wcard__media--portrait img { object-position: center top; }
+.wcard__go {
+  position: absolute; left: var(--ax-space-4); bottom: var(--ax-space-4); display: inline-flex; gap: var(--ax-space-2); align-items: center;
+  padding: var(--ax-space-2) var(--ax-space-4); border-radius: var(--ax-radius-pill);
+  background: var(--ax-ink); color: var(--ax-paper); font-weight: var(--ax-font-weight-bold); font-size: var(--ax-font-size-body-s);
+  opacity: 0; transform: translateY(var(--ax-space-3)); transition: opacity var(--ax-duration-standard) var(--ax-ease-snap), transform var(--ax-duration-standard) var(--ax-ease-snap);
+}
+.wcard__link:hover .wcard__media img, .wcard__link:focus-visible .wcard__media img { transform: scale(1.04); }
+.wcard__link:hover .wcard__go, .wcard__link:focus-visible .wcard__go { opacity: 1; transform: none; }
+.wcard__foot { display: grid; grid-template-columns: auto 1fr auto; gap: var(--ax-space-4); align-items: start; padding-top: var(--ax-space-4); }
+.wcard__no { color: var(--ax-color-text-secondary); padding-top: 0.5em; }
+.wcard__name { display: flex; align-items: center; gap: var(--ax-space-3); font-weight: var(--ax-font-weight-black); font-size: var(--ax-font-size-h3); line-height: var(--ax-font-line-h3); letter-spacing: var(--ax-font-track-h3); }
+.wcard__type { display: block; margin-top: var(--ax-space-1); color: var(--ax-color-text-secondary); font-size: var(--ax-font-size-body-s); }
+.wcard__arrow { font-size: var(--ax-font-size-h3); }
+@media (hover: none) { .wcard__go { display: none; } }
+.wsel__more { display: flex; justify-content: center; margin-top: var(--ax-space-6); }
+
+/* 23.7 · Clients: the logo loop under the same section head */
+.clients .sec-head { margin-bottom: var(--ax-space-6); }
+
+/* 23.8 · Closing call to action on every page: one Lime band, the whole band is the link */
+.fcta__link { display: block; text-decoration: none; color: var(--ax-color-text-primary); background: var(--ax-color-background-primary); }
+.fcta__inner { display: block; padding-block: var(--ax-section-space); }
+.fcta__label { display: block; }
+.fcta__title { display: block; margin-top: var(--ax-space-5); font-size: clamp(2.75rem, 8vw, 8.5rem); line-height: 0.95; letter-spacing: -0.04em; max-width: 14ch; }
+.fcta__foot { display: flex; flex-direction: column; gap: var(--ax-space-5); margin-top: var(--ax-space-7); }
+.fcta__lead { max-width: 40ch; font-size: var(--ax-font-size-lead); }
+.fcta__btn {
+  display: inline-flex; align-self: flex-start; align-items: center; gap: var(--ax-space-3);
+  height: var(--ax-button-height-lg); padding-inline: var(--ax-button-padding-x-lg); border-radius: var(--ax-button-radius);
+  background: var(--ax-ink); color: var(--ax-paper); font-weight: var(--ax-font-weight-bold);
+  transition: transform var(--ax-duration-standard) var(--ax-ease-snap);
+}
+.fcta__link:hover .fcta__btn { transform: translateX(var(--ax-space-2)); }
+.fcta__link:focus-visible { outline: var(--ax-focus-ring-width) solid var(--ax-ink); outline-offset: calc(-1 * var(--ax-space-3)); }
+@media (min-width: 1024px) { .fcta__foot { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
+.footer-panel[data-theme="light"] { background: var(--ax-color-background-primary); color: var(--ax-color-text-primary); }
+.footer-panel[data-theme="light"] .footer-panel__cols { margin-top: 0; border-top: 0; }
+
+/* 23.9 · Reduced motion: everything is simply there */
+@media (prefers-reduced-motion: reduce) {
+  .js .lhero__line { opacity: 1; transform: none; animation: none; }
+  .js .hl::before { transform: none; animation: none; }
+  .srow__media, .wcard__go, .srow__title, .reel__media img, .topnav__roll { transition: none; }
+}
+
+/* 23.10 · Two-tone titles on light: the second line is Ink on a Lime highlight (bright, and still readable).
+   Lime never becomes text on Paper; Moss stays the text accent for small type. */
+[data-theme="light"] .signal-text:has(> .tt__mark) { color: var(--ax-color-text-primary); }
+[data-theme="light"] .tt__mark {
+  padding: 0 0.08em; color: var(--ax-ink);
+  background: linear-gradient(var(--ax-lime-500), var(--ax-lime-500)) no-repeat 0 62% / 100% 78%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}

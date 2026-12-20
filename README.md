@@ -42,7 +42,6 @@ The original brand PDFs, `Ai File/` and `Claude Design projects/` are kept out o
 | `site/content/services.json` | Four services in plain language, based on the studio's own services list | Yes |
 | `site/content/projects.json` | 10 real projects (7 client projects, 3 labelled concepts) | Yes |
 | `site/content/images.json` | **Generated** by `tools/work_images.py`: sizes of each work image | No |
-| `site/content/articles.json` | Insights articles (**samples — replace or delete**) | Yes |
 | `site/build.py` | Templates, components, page assembly, token → CSS generator | Developers |
 | `site/src/css/site.css` | Component styles; uses tokens only | Developers |
 | `site/src/css/experience.css` | The full-screen, scene-based layer: dark/light scene switching, full-screen menu, hero lens, marquee, project wall, showcase cards, footer panel. Tokens only | Developers |
